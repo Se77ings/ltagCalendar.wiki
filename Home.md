@@ -1,1 +1,6 @@
-Welcome to the ltagCalendar wiki!
+- [Diagrama de casos de uso referentes ao requisito](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
+- Descrição de cada caso de uso como um requisito funcional (utilizar apenas o formulário padrão);
+- Diagrama de classes e respectivo dicionário de dados;
+- Diagrama relacional e respectivo dicionário de dados;
+- Descrição dos requisitos não funcionais;
+- Diagrama de sequência de todos os requisitos.
