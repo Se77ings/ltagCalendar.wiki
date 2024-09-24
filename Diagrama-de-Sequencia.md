@@ -1,2 +1,3 @@
 ### Diagrama:
-![image](https://github.com/user-attachments/assets/cd1eeeb5-bd34-437a-a14f-c161ab3f46c0)
+![image](https://github.com/user-attachments/assets/90659e99-e9a4-4dd8-8897-9a86460a3e6b)
+
