@@ -16,5 +16,5 @@ Prestador | TEXT | NULL
  - **PRIMARY KEY:** Constrangimento que identifica de forma única cada registro em uma tabela. Não permite valores nulos e deve ser único.
  - **AUTOINCREMENT:** Propriedade que faz com que o valor de uma coluna seja incrementado automaticamente a cada nova inserção. Geralmente usado com chaves primárias.
 
- - NOT NULL: Constrangimento que indica que uma coluna não pode ter valores nulos.
+ - NOT NULL: Restrição que indica que uma coluna não pode ter valores nulos.
  - NULL: Valor que indica a ausência de um valor ou dado
