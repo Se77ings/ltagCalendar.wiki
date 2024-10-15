@@ -67,6 +67,7 @@ classDiagram
     Colaborador "1" -- "*" AgendamentoColaborador : participa de
     Servico "1" -- "*" ServicosPorColaborador : associado a
     Colaborador "1" -- "*" ServicosPorColaborador : associado a
+```
 
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
