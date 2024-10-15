@@ -1,8 +1,8 @@
 ## Frontend:
 
-- Framework: React Native (para aplicações móveis) ou React.js (para aplicações web)
-- Linguagem: JavaScript/TypeScript
-- Bibliotecas de UI: Material-UI, Bootstrap
+- Framework: React Native (para aplicações móveis) ou React.js (para aplicações web) e Expo
+- Linguagem: JavaScript
+- Bibliotecas: IonIcon
 
 
 ## Backend:
