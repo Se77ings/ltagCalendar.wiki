@@ -1,8 +1,14 @@
 ## Documentação:
 
-### Casos de uso
+#### Introdução e Motivação
+- [Introdução LTAG](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
+
+#### Arquitetura do Sistema
+- [Arquitetura do Sistema](https://github.com/Se77ings/ltagCalendar/wiki/Arquitetura-do-Sistema)
+
+#### Diagrama de Casos de Uso
 - [Diagrama de casos de uso referentes aos requisitos](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
-### Descrição de cada caso de uso como um requisito funcional (utilizar apenas o formulário padrão)
+#### Descrição de cada caso de uso como um requisito funcional (utilizar apenas o formulário padrão)
   - [RF01 - Agendamentos](https://github.com/Se77ings/ltagCalendar/wiki/RF01-‐-Agendamentos)
   - [RF02 - Calendário](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
   - [RF03 - Serviços](https://github.com/Se77ings/ltagCalendar/wiki/RF03-‐-Serviços)
