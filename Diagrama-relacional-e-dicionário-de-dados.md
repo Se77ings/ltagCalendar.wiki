@@ -11,9 +11,15 @@ classDiagram
         +Date data
         +Time hora
         +Boolean finalizado
-        +agendar()
-        +finalizar()
-        +cancelar()
+        +CriarAgendamento()
+        +RealizarAtendimento()
+        +VincularAtendimentoColaboradores()
+        +VincularAgendamentoServicos()
+        +ObterAgendamentos()
+        +RemoverAgendamento()
+        +AtualizarAgendamento()
+        +ObterAgendamentosPaginado()
+        +VerificarDuplicados()
     }
 
     class Servico {
