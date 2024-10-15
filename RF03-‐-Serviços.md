@@ -1,7 +1,7 @@
 RF03| Serviços
 -- | --
 Função | Gerenciar os serviços oferecidos no sistema.
-Descrição | O sistema permite a criação, atualização, remoção e obtenção de serviços que podem ser agendados pelos clientes. Além disso, possibilita a vinculação de serviços a colaboradores específicos com níveis de afinidade.
+Descrição | O sistema permite a criação, atualização, remoção e obtenção de serviços que podem ser agendados pelo usuário. Além disso, possibilita a vinculação de serviços a colaboradores específicos com níveis de afinidade.
 Entradas | Os dados para gerenciar um serviço incluem:- Nome do Serviço- Descrição- Favorito (opcional)- ID do Serviço (para atualização e remoção)- ID do Colaborador e Afinidade (para vinculação)
 Origem | - Criação/Atualização/Remoção: O administrador seleciona a opção correspondente no menu de administração.- Vinculação: Durante a criação ou atualização de um serviço, o administrador pode associar colaboradores.- Obtenção: A listagem de serviços pode ser solicitada por usuários ou administradores.
 Saída | - Criação/Atualização/Remoção: Mensagem de sucesso ou erro exibida ao administrador via pop-up.- Obtenção: Lista de serviços exibida na interface do usuário ou painel de administração.- Vinculação: Confirmação da associação entre serviço e colaborador via pop-up.
