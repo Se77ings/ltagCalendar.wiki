@@ -1,4 +1,4 @@
-## Diagrama
+## Diagrama de Sequencia
 
 ```mermaid
 sequenceDiagram
