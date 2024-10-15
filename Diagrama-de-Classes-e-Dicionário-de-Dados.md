@@ -92,7 +92,7 @@ classDiagram
 # Descrição Detalhada do Diagrama de Classes
 ## 1. Classes Principais
 
-### 1.1. Agendamento
+### Agendamento
 
 #### Atributos:
 
@@ -113,7 +113,7 @@ classDiagram
 - ObterAgendamentosPaginado(): Obtém agendamentos com paginação.
 - VerificarDuplicados(): Verifica se há agendamentos duplicados para a mesma data e hora.
 
-### 1.2. Serviço
+### Serviço
 
 #### Atributos:
 
@@ -131,7 +131,7 @@ classDiagram
 - ExisteAtendimentoComServico(): Verifica se há atendimentos vinculados a um serviço.
 - VincularServicoColaborador(): Associa um serviço a um colaborador com afinidade.
 
-### 1.3. Colaborador
+### Colaborador
 
 #### Atributos:
 
@@ -145,7 +145,7 @@ classDiagram
 - RemoverColaborador(): Remove um colaborador.
 - ObterColaboradores(): Obtém todos os colaboradores.
 
-### 1.4. Atendimento
+### Atendimento
 
 #### Atributos:
 
@@ -161,9 +161,9 @@ classDiagram
 - VincularColaboradores(): Associa colaboradores ao atendimento.
 - AtualizarStatus(): Atualiza o status do atendimento.
 
-## 2. Classes de Relacionamento
+## Classes de Relacionamento
 
-### 2.1. AgendamentoServicos
+### AgendamentoServicos
 
 #### Atributos:
 
@@ -176,7 +176,7 @@ classDiagram
 - VincularAgendamentoServicos(agendamentoId: Integer, servicoId: Integer): Associa um serviço a um agendamento.
 - DesassociarServico(agendamentoId: Integer, servicoId: Integer): Remove a associação de um serviço a um agendamento.
 
-### 2.2. AgendamentoColaborador
+### AgendamentoColaborador
 
 #### Atributos:
 
@@ -188,7 +188,7 @@ classDiagram
 
 - VincularAtendimentoColaboradores(agendamentoId: Integer, colaboradorId: Integer): Associa um colaborador a um atendimento específico.
 
-### 2.3. ServicosPorColaborador
+### ServicosPorColaborador
 
 #### Atributos:
 
@@ -202,7 +202,7 @@ classDiagram
 - ObterServicosPorColaborador(servicoId: Integer, colaboradorId: Integer, afinidade: Integer): Obtém serviços associados a um colaborador com um nível de 
 afinidade específico.
 
-## 3. Relacionamentos
+## Relacionamentos
 - Agendamento possui múltiplos AgendamentoServicos (inclui).
 - Servico está incluído em múltiplos AgendamentoServicos (incluído em).
 - Agendamento envolve múltiplos AgendamentoColaborador (envolve).
@@ -213,3 +213,49 @@ afinidade específico.
 - Atendimento vincula múltiplos AgendamentoColaborador (vincula).
 - Atendimento é realizado por múltiplos Colaborador (realizado por).
 
+### Tabela Agendamento
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+nome | VARCHAR | NOT NULL (100)
+telefone | VARCHAR | NOT NULL (15)
+data | DATE | NOT NULL
+hora | TIME | NOT NULL
+finalizado | BOOLEAN | DEFAULT FALSE
+
+### Tabela Servico
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+nome | VARCHAR | NOT NULL (100)
+descricao | TEXT | NOT NULL
+favorito | BOOLEAN | DEFAULT FALSE
+
+
+### Tabela Colaborador
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+nome | VARCHAR | NOT NULL (100)
+
+### Tabela AgendamentoServicos
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+agendamentoId | INTEGER | FOREIGN KEY (Agendamento.id)
+servicoId | INTEGER | FOREIGN KEY (Servico.id)
+
+### Tabela AgendamentoColaborador
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+agendamentoId | INTEGER | FOREIGN KEY (Agendamento.id)
+colaboradorId | INTEGER | FOREIGN KEY (Colaborador.id)
+
+### Tabela ServicosPorColaborador
+Campo | Tipo | Restrição
+-- | -- | --
+id | INTEGER | PRIMARY KEY
+servicoId | INTEGER | FOREIGN KEY (Servico.id)
+colaboradorId | INTEGER | FOREIGN KEY (Colaborador.id)
+afinidade | INTEGER | NOT NULL
