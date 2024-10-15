@@ -88,3 +88,128 @@ classDiagram
     Atendimento "1" -- "*" AgendamentoColaborador : vincula
     Atendimento "1" -- "*" Colaborador : realizado por
 ```
+
+# Descrição Detalhada do Diagrama de Classes
+## 1. Classes Principais
+
+### 1.1. Agendamento
+
+#### Atributos:
+
+- id (Integer): Identificador único do agendamento.
+- nome (String): Nome do cliente.
+- telefone (String): Telefone de contato do cliente.
+- data (Date): Data do agendamento.
+- hora (Time): Horário do agendamento.
+- finalizado (Boolean): Status do agendamento, indicando se foi concluído.
+
+#### Métodos:
+
+- CriarAgendamento(): Cria um novo agendamento.
+- RealizarAtendimento(): Inicia o atendimento para o agendamento.
+- ObterAgendamentos(): Obtém todos os agendamentos.
+- RemoverAgendamento(): Remove um agendamento existente.
+- AtualizarAgendamento(): Atualiza os detalhes de um agendamento.
+- ObterAgendamentosPaginado(): Obtém agendamentos com paginação.
+- VerificarDuplicados(): Verifica se há agendamentos duplicados para a mesma data e hora.
+
+### 1.2. Serviço
+
+#### Atributos:
+
+- id (Integer): Identificador único do serviço.
+- nome (String): Nome do serviço.
+- descricao (String): Descrição detalhada do serviço.
+- favorito (Boolean): Indica se o serviço é favorito.
+
+#### Métodos:
+
+- CriarServico(): Cria um novo serviço.
+- AtualizarServico(): Atualiza os detalhes de um serviço existente.
+- RemoverServico(): Remove um serviço.
+- ObterServicosPorFavorito(): Obtém serviços marcados como favoritos.
+- ExisteAtendimentoComServico(): Verifica se há atendimentos vinculados a um serviço.
+- VincularServicoColaborador(): Associa um serviço a um colaborador com afinidade.
+
+### 1.3. Colaborador
+
+#### Atributos:
+
+- id (Integer): Identificador único do colaborador.
+- nome (String): Nome do colaborador.
+
+#### Métodos:
+
+- CriarColaborador(): Cria um novo colaborador.
+- AtualizarColaborador(servicoId: Integer, afinidade: Integer): Atualiza os detalhes de um colaborador, incluindo a associação a um serviço com afinidade.
+- RemoverColaborador(): Remove um colaborador.
+- ObterColaboradores(): Obtém todos os colaboradores.
+
+### 1.4. Atendimento
+
+#### Atributos:
+
+- id (Integer): Identificador único do atendimento.
+- agendamentoId (Integer): Referência ao agendamento relacionado.
+- dataAtendimento (Date): Data do atendimento.
+- horaAtendimento (Time): Horário do atendimento.
+- concluido (Boolean): Status do atendimento.
+
+#### Métodos:
+
+- RealizarAtendimento(): Marca o atendimento como realizado.
+- VincularColaboradores(): Associa colaboradores ao atendimento.
+- AtualizarStatus(): Atualiza o status do atendimento.
+
+## 2. Classes de Relacionamento
+
+### 2.1. AgendamentoServicos
+
+#### Atributos:
+
+- id (Integer): Identificador único da associação.
+- agendamentoId (Integer): Referência ao agendamento.
+- servicoId (Integer): Referência ao serviço.
+
+#### Métodos:
+
+- VincularAgendamentoServicos(agendamentoId: Integer, servicoId: Integer): Associa um serviço a um agendamento.
+- DesassociarServico(agendamentoId: Integer, servicoId: Integer): Remove a associação de um serviço a um agendamento.
+
+### 2.2. AgendamentoColaborador
+
+#### Atributos:
+
+- id (Integer): Identificador único da associação.
+- agendamentoId (Integer): Referência ao agendamento.
+- colaboradorId (Integer): Referência ao colaborador.
+
+#### Métodos:
+
+- VincularAtendimentoColaboradores(agendamentoId: Integer, colaboradorId: Integer): Associa um colaborador a um atendimento específico.
+
+### 2.3. ServicosPorColaborador
+
+#### Atributos:
+
+- id (Integer): Identificador único da associação.
+- servicoId (Integer): Referência ao serviço.
+- colaboradorId (Integer): Referência ao colaborador.
+- afinidade (Integer): Nível de afinidade do colaborador com o serviço.
+
+#### Métodos:
+
+- ObterServicosPorColaborador(servicoId: Integer, colaboradorId: Integer, afinidade: Integer): Obtém serviços associados a um colaborador com um nível de 
+afinidade específico.
+
+## 3. Relacionamentos
+- Agendamento possui múltiplos AgendamentoServicos (inclui).
+- Servico está incluído em múltiplos AgendamentoServicos (incluído em).
+- Agendamento envolve múltiplos AgendamentoColaborador (envolve).
+- Colaborador participa de múltiplos AgendamentoColaborador (participa de).
+- Servico está associado a múltiplos ServicosPorColaborador (associado a).
+- Colaborador está associado a múltiplos ServicosPorColaborador (associado a).
+- Agendamento possui múltiplos Atendimento (possui).
+- Atendimento vincula múltiplos AgendamentoColaborador (vincula).
+- Atendimento é realizado por múltiplos Colaborador (realizado por).
+
