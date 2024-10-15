@@ -9,3 +9,12 @@ O usuário registra um novo agendamento
 
 ## [RF02 - Calendário](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
 Tela inicial, o usuário pode visualizar os agendamentos existentes para a data selecionada, bem como editar ou excluir um agendamento.
+
+## Gerenciar Serviços
+Permite ao administrador adicionar, alterar ou excluir serviços oferecidos pelo salão.
+
+## Gerenciar Colaboradores
+Permite ao administrador adicionar, alterar ou excluir colaboradores, bem como vincular colaboradores a serviços.
+
+## Gerenciar Atendimentos
+Permite ao administrador visualizar, alterar ou finalizar atendimentos agendados.
