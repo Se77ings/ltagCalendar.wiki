@@ -13,8 +13,6 @@ classDiagram
         +Boolean finalizado
         +CriarAgendamento()
         +RealizarAtendimento()
-        +VincularAtendimentoColaboradores()
-        +VincularAgendamentoServicos()
         +ObterAgendamentos()
         +RemoverAgendamento()
         +AtualizarAgendamento()
@@ -27,25 +25,28 @@ classDiagram
         +String nome
         +String descricao
         +Boolean favorito
-        +adicionar()
-        +editar()
-        +remover()
+        +CriarServico()
+        +ObterServicosPorFavorito()
+        +ExisteAtendimentoComServico()
+        +RemoverServico()
+        +AtualizarServico()
+        +VincularServicoColaborador()
     }
 
     class Colaborador {
         +Integer id
         +String nome
         +adicionar()
-        +editar()
-        +remover()
-        +vincularServico(servicoId: Integer, afinidade: Integer)
+        +ObterColaboradores()
+        +RemoverColaborador()
+        +AtualizarColaborador(servicoId: Integer, afinidade: Integer)
     }
 
     class AgendamentoServicos {
         +Integer id
         +Integer agendamentoId
         +Integer servicoId
-        +associarServico(agendamentoId: Integer, servicoId: Integer)
+        +VincularAgendamentoServicos(agendamentoId: Integer, servicoId: Integer)
         +desassociarServico(agendamentoId: Integer, servicoId: Integer)
     }
 
@@ -53,8 +54,7 @@ classDiagram
         +Integer id
         +Integer agendamentoId
         +Integer colaboradorId
-        +associarColaborador(agendamentoId: Integer, colaboradorId: Integer)
-        +desassociarColaborador(agendamentoId: Integer, colaboradorId: Integer)
+        +VincularAtendimentoColaboradores()
     }
 
     class ServicosPorColaborador {
@@ -62,7 +62,7 @@ classDiagram
         +Integer servicoId
         +Integer colaboradorId
         +Integer afinidade
-        +definirAfinidade(servicoId: Integer, colaboradorId: Integer, afinidade: Integer)
+        +ObterServicosPorColaborador(servicoId: Integer, colaboradorId: Integer, afinidade: Integer)
     }
 
     %% Relacionamentos
