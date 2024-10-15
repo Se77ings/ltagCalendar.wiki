@@ -1,4 +1,4 @@
-## Diagrama de Classes UML
+## Diagrama Relacional
 
 ```mermaid
 classDiagram
