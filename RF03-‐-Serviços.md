@@ -9,8 +9,8 @@ Destino | As mensagens e listagens são exibidas ao administrador via pop-up ou 
 Ação | Criação de Serviço:1. Administrador seleciona "Novo Serviço".2. Preenche o formulário com nome, descrição e marcação como favorito (opcional).3. Envia o formulário.4. O sistema valida os dados.5. Dados são armazenados na tabela Servico no banco de dados.6. Confirmação é exibida ao administrador.Atualização/Remoção: Similar, com identificação pelo servicoId.
 Pré-condição | - O sistema deve estar em execução.- O administrador deve estar autenticado e autorizado a gerenciar serviços.- Para atualização/remover, o servicoId deve existir no banco de dados.
 Pós-condição | - Criação: Novo registro adicionado à tabela Servico.- Atualização: Registro existente na tabela Servico atualizado.- Remoção: Registro removido da tabela Servico.- Vinculação: Registro adicionado ou atualizado na tabela ServicosPorColaborador.
-Efeitos colaterais | - Remoção de Serviço: Deve garantir que o serviço não esteja associado a agendamentos ativos para evitar inconsistências.- Vinculação: Atualizações na tabela de vinculação podem afetar relatórios e a disponibilidade de colaboradores para serviços específicos.
-Detalhes Adicionais | Tabelas de Banco de Dados Envolvidas:- Servico- ServicosPorColaboradorEstrutura das Tabelas:- Servico: - id (INTEGER, PK) - nome (VARCHAR(100)) - descricao (TEXT) - favorito (BOOLEAN)- ServicosPorColaborador: - id (INTEGER, PK) - servicoId (INTEGER, FK) - colaboradorId (INTEGER, FK) - afinidade (INTEGER)Componentes de Exibição:- Formulários de criação/atualização de serviços na interface de administração.- Listagens de serviços no painel de administração e nas interfaces de seleção para agendamentos.
+Efeitos colaterais | - Nenhum.
+
 
 
 ## Serviços
