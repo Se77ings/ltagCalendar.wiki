@@ -11,3 +11,25 @@
 | **Pós-condição**       | - Nenhum. |
 | **Efeitos colaterais** | Nenhum. |
 
+## Calendário
+
+```mermaid
+sequenceDiagram
+    participant Usuario
+    participant Sistema
+    participant Agendamento
+    participant Servico
+    participant Colaborador
+
+    Usuario->>Sistema: Solicita visualizar Agendamentos no Calendário (data específica)
+    Sistema->>Agendamento: ObterAgendamentosPaginado(data)
+    Agendamento->>Agendamento: Buscar agendamentos na data
+    Agendamento-->>Sistema: Retorna lista de agendamentos
+    Sistema->>Servico: ObterServicosPorAgendamento(agendamentoId)
+    Servico-->>Sistema: Retorna serviços vinculados
+    Sistema->>Colaborador: ObterColaboradoresPorAgendamento(agendamentoId)
+    Colaborador-->>Sistema: Retorna colaboradores vinculados
+    Sistema-->>Usuario: Exibe agendamentos com detalhes no Calendário
+
+```
+
