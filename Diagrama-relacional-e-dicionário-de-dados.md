@@ -1,33 +1,69 @@
-+---------------------+          +---------------------+
-|     Agendamento     |          |        Servico      |
-+---------------------+          +---------------------+
-| - id: Integer       |          | - id: Integer       |
-| - nome: String      |          | - nome: String      |
-| - telefone: String  |          | - descricao: String |
-| - data: Date        |          | - favorito: Boolean |
-| - hora: Time        |          +---------------------+
-| - finalizado: Bool  |                    ^
-+---------------------+                    |
-         ^    ^                             |
-         |    |                             |
-         |    |                             |
-+---------------------+          +--------------------------+
-|AgendamentoServicos  |          |   ServicosPorColaborador |
-+---------------------+          +--------------------------+
-| - id: Integer       |          | - id: Integer            |
-| - agendamentoId: Int|          | - servicoId: Integer     |
-| - servicoId: Integer|          | - colaboradorId: Integer |
-+---------------------+          | - afinidade: Integer     |
-                                   +--------------------------+
-                                             ^
-                                             |
-                                             |
-                                   +---------------------+
-                                   |    Colaborador      |
-                                   +---------------------+
-                                   | - id: Integer       |
-                                   | - nome: String      |
-                                   +---------------------+
+classDiagram
+    %% Classes
+
+    class Agendamento {
+        +Integer id
+        +String nome
+        +String telefone
+        +Date data
+        +Time hora
+        +Boolean finalizado
+        +agendar()
+        +finalizar()
+        +cancelar()
+    }
+
+    class Servico {
+        +Integer id
+        +String nome
+        +String descricao
+        +Boolean favorito
+        +adicionar()
+        +editar()
+        +remover()
+    }
+
+    class Colaborador {
+        +Integer id
+        +String nome
+        +adicionar()
+        +editar()
+        +remover()
+        +vincularServico(servicoId: Integer, afinidade: Integer)
+    }
+
+    class AgendamentoServicos {
+        +Integer id
+        +Integer agendamentoId
+        +Integer servicoId
+        +associarServico(agendamentoId: Integer, servicoId: Integer)
+        +desassociarServico(agendamentoId: Integer, servicoId: Integer)
+    }
+
+    class AgendamentoColaborador {
+        +Integer id
+        +Integer agendamentoId
+        +Integer colaboradorId
+        +associarColaborador(agendamentoId: Integer, colaboradorId: Integer)
+        +desassociarColaborador(agendamentoId: Integer, colaboradorId: Integer)
+    }
+
+    class ServicosPorColaborador {
+        +Integer id
+        +Integer servicoId
+        +Integer colaboradorId
+        +Integer afinidade
+        +definirAfinidade(servicoId: Integer, colaboradorId: Integer, afinidade: Integer)
+    }
+
+    %% Relacionamentos
+
+    Agendamento "1" -- "*" AgendamentoServicos : inclui
+    Servico "1" -- "*" AgendamentoServicos : incluído em
+    Agendamento "1" -- "*" AgendamentoColaborador : envolve
+    Colaborador "1" -- "*" AgendamentoColaborador : participa de
+    Servico "1" -- "*" ServicosPorColaborador : associado a
+    Colaborador "1" -- "*" ServicosPorColaborador : associado a
 
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
