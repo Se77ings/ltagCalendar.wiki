@@ -18,5 +18,4 @@
 **RNF 05 - Compatibilidade**:
    - O aplicativo deve ser compatível com as principais versões do sistema operacional móvel (Android e iOS) utilizadas pelos usuários.
 
-**RNF 06 - Portabilidade**:
-   - O aplicativo deve funcionar em modo offline, sem depender de uma conexão à internet.
+
