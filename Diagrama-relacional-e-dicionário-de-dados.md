@@ -1,4 +1,4 @@
-### O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
+O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
 
 ## Agendamento
 Nome da Coluna | Tipo | Descrição
