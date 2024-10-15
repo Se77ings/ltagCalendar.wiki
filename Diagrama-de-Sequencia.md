@@ -78,3 +78,5 @@ sequenceDiagram
     ControladorColaborador-->>Interface: Colaborador criado com sucesso (colaboradorId)
     Interface-->>Admin: Confirmação de criação do colaborador
 ```
+
+
