@@ -1,5 +1,5 @@
 ## Documentação:
-- [Diagrama de casos de uso referentes ao requisito](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
+- [Diagrama de casos de uso referentes aos requisitos](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
 - Descrição de cada caso de uso como um requisito funcional (utilizar apenas o formulário padrão)
   - [RF01 - Agendamentos](https://github.com/Se77ings/ltagCalendar/wiki/RF01-‐-Agendamentos)
   - [RF02 - Calendário](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
