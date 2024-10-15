@@ -1,4 +1,4 @@
-Atributo | Detalhes
+RF03| Serviços
 -- | --
 Função | Gerenciar os serviços oferecidos no sistema.
 Descrição | O sistema permite a criação, atualização, remoção e obtenção de serviços que podem ser agendados pelos clientes. Além disso, possibilita a vinculação de serviços a colaboradores específicos com níveis de afinidade.
