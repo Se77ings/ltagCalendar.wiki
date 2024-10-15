@@ -3,6 +3,9 @@
 - Descrição de cada caso de uso como um requisito funcional (utilizar apenas o formulário padrão)
   - [RF01 - Agendamentos](https://github.com/Se77ings/ltagCalendar/wiki/RF01-‐-Agendamentos)
   - [RF02 - Calendário](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+  - [RF03 - Serviços](https://github.com/Se77ings/ltagCalendar/wiki/RF03-‐-Serviços)
+  - [RF04 - Colaboradores](https://github.com/Se77ings/ltagCalendar/wiki/RF04-‐-Colaboradores)
+  - [RF05 - Atendimentos](https://github.com/Se77ings/ltagCalendar/wiki/RF05-‐-Atendimentos)
 
 
 - [Diagrama de classes e respectivo dicionário de dados](https://github.com/Se77ings/ltagCalendar/wiki/Diagrama-de-Classes-e-Dicionário-de-Dados)
