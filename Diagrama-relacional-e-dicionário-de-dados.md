@@ -1,3 +1,35 @@
++---------------------+          +---------------------+
+|     Agendamento     |          |        Servico      |
++---------------------+          +---------------------+
+| - id: Integer       |          | - id: Integer       |
+| - nome: String      |          | - nome: String      |
+| - telefone: String  |          | - descricao: String |
+| - data: Date        |          | - favorito: Boolean |
+| - hora: Time        |          +---------------------+
+| - finalizado: Bool  |                    ^
++---------------------+                    |
+         ^    ^                             |
+         |    |                             |
+         |    |                             |
++---------------------+          +--------------------------+
+|AgendamentoServicos  |          |   ServicosPorColaborador |
++---------------------+          +--------------------------+
+| - id: Integer       |          | - id: Integer            |
+| - agendamentoId: Int|          | - servicoId: Integer     |
+| - servicoId: Integer|          | - colaboradorId: Integer |
++---------------------+          | - afinidade: Integer     |
+                                   +--------------------------+
+                                             ^
+                                             |
+                                             |
+                                   +---------------------+
+                                   |    Colaborador      |
+                                   +---------------------+
+                                   | - id: Integer       |
+                                   | - nome: String      |
+                                   +---------------------+
+
+
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
 
 ## Agendamento
