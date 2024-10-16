@@ -82,11 +82,11 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 Nome da Coluna | Tipo | Descrição
 -- | -- | --
 id | Integer | Identificador único do agendamento
-nome | Text | Nome do cliente que realizou o agendamento NOT NULL (100) AND REQUIRED
-telefone | Text | Telefone do cliente NOT NULL (10 OR 11) AND REQUIRED
-data | Text | Data do agendamento (formato YYYY-MM-DD)
-hora | Text | Hora do agendamento (formato HH)
-finalizado | Integer | Status do agendamento (0 = Não Finalizado, 1 = Finalizado)
+nome | Text | Nome do cliente que realizou o agendamento NOT NULL ( 100 ) AND REQUIRED
+telefone | Text | Telefone do cliente NOT NULL ( 10 OR 11 ) AND REQUIRED
+data | Text | Data do agendamento ( formato YYYY-MM-DD )
+hora | Text | Hora do agendamento ( formato HH )
+finalizado | Integer | Status do agendamento ( 0 = Não Finalizado, 1 = Finalizado )
 
 
 ## AgendamentoColaborador 
@@ -94,37 +94,37 @@ finalizado | Integer | Status do agendamento (0 = Não Finalizado, 1 = Finalizad
 Nome da Coluna | Tipo | Descrição
 -- | -- | -- 
 id | Integer | Identificador único da associação agendamento-colaborador
-agendamentoId | Integer | Chave estrangeira referenciando Agendamento(id)
-colaboradorId | Integer | Chave estrangeira referenciando Colaborador(id)
+agendamentoId | Integer | Chave estrangeira referenciando Agendamento( id )
+colaboradorId | Integer | Chave estrangeira referenciando Colaborador( id )
 
 ## AgendamentoServicos
 Nome da Coluna | Tipo | Descrição
 -- | -- | -- 
 id | Integer | Identificador único da associação agendamento-serviço
-agendamentoId | Integer | Chave estrangeira referenciando Agendamento(id)
-servicoId | Integer | Chave estrangeira referenciando Servico(id)
+agendamentoId | Integer | Chave estrangeira referenciando Agendamento( id )
+servicoId | Integer | Chave estrangeira referenciando Servico( id )
 
 ## Serviço
 Nome da Coluna | Tipo | Descrição
 -- | -- | -- 
 id | Integer | Identificador único do serviço
-nome | Text | Nome do serviço NOT NULL (100) AND REQUIRED
-descricao | Text | Descrição detalhada do serviço NOT NULL (100) AND REQUIRED
-favorito | Integer | Indica se o serviço é favorito (0 = Não, 1 = Sim)
+nome | Text | Nome do serviço NOT NULL ( 100 ) AND REQUIRED
+descricao | Text | Descrição detalhada do serviço NOT NULL ( 100 ) AND REQUIRED
+favorito | Integer | Indica se o serviço é favorito ( 0 = Não, 1 = Sim )
 
 ## Colaborador
 Nome da Coluna | Tipo | Descrição
 -- | -- | --
 id | Integer | Identificador único do colaborador
-nome | Text | Nome do colaborador NOT NULL (100) AND REQUIRED
+nome | Text | Nome do colaborador NOT NULL ( 100 ) AND REQUIRED
 
 ## ServicosPorColaborador
 Nome da Coluna | Tipo | Descrição
 -- | -- | --
 id | Integer | Identificador único da associação serviço-colaborador
-servicoId | Integer | Chave estrangeira referenciando Servico(id)
-colaboradorId | Integer | Chave estrangeira referenciando Colaborador(id)
-afinidade | Integer | Afinidade do colaborador com o serviço (0 = Baixa, 1 = Alta)
+servicoId | Integer | Chave estrangeira referenciando Servico( id )
+colaboradorId | Integer | Chave estrangeira referenciando Colaborador( id )
+afinidade | Integer | Afinidade do colaborador com o serviço ( 0 = Baixa, 1 = Alta )
 
 ### Dicionário de dados:
  - **INTEGER:** Tipo de dado que armazena números inteiros. 
