@@ -11,7 +11,7 @@ Pré-condição | - O sistema deve estar em execução.- O usuário deve estar a
 Pós-condição | - O status do agendamento é atualizado para finalizado na tabela Agendamento.- Registros são adicionados à tabela AgendamentoColaborador para associar colaboradores ao atendimento.- O histórico de atendimentos é atualizado para refletir o atendimento realizado.
 Efeitos colaterais | - Nenhum.
 
-### Atendimentos
+### Diagrama de sequência
 
 ```mermaid
 sequenceDiagram
