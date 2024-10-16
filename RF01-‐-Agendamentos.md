@@ -12,7 +12,7 @@
 | **Efeitos colaterais** | Nenhum. |
 
 
-## Agendamentos
+## Diagrama de sequência
 
 ```mermaid
 sequenceDiagram
