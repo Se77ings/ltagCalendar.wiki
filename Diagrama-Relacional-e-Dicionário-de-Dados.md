@@ -82,8 +82,8 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 Nome da Coluna | Tipo | Descrição
 -- | -- | --
 id | Integer | Identificador único do agendamento
-nome | Text | Nome do cliente que realizou o agendamento
-telefone | Text | Telefone do cliente
+nome | Text | Nome do cliente que realizou o agendamento NOT NULL (100) AND REQUIRED
+telefone | Text | Telefone do cliente NOT NULL (10 OR 11) AND REQUIRED
 data | Text | Data do agendamento (formato YYYY-MM-DD)
 hora | Text | Hora do agendamento (formato HH)
 finalizado | Integer | Status do agendamento (0 = Não Finalizado, 1 = Finalizado)
@@ -108,15 +108,15 @@ servicoId | Integer | Chave estrangeira referenciando Servico(id)
 Nome da Coluna | Tipo | Descrição
 -- | -- | -- 
 id | Integer | Identificador único do serviço
-nome | Text | Nome do serviço
-descricao | Text | Descrição detalhada do serviço
+nome | Text | Nome do serviço NOT NULL (100) AND REQUIRED
+descricao | Text | Descrição detalhada do serviço NOT NULL (100) AND REQUIRED
 favorito | Integer | Indica se o serviço é favorito (0 = Não, 1 = Sim)
 
 ## Colaborador
 Nome da Coluna | Tipo | Descrição
 -- | -- | --
 id | Integer | Identificador único do colaborador
-nome | Text | Nome do colaborador
+nome | Text | Nome do colaborador NOT NULL (100) AND REQUIRED
 
 ## ServicosPorColaborador
 Nome da Coluna | Tipo | Descrição
