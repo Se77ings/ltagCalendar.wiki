@@ -6,7 +6,7 @@
 
 **RNF 02 - Armazenamento de Dados**:
    - Todos os dados de agendamentos devem ser armazenados localmente no dispositivo, garantindo acesso offline.
-   - O aplicativo deve ser capaz de armazenar pelo menos 1000 agendamentos sem perda de desempenho significativo.
+   - O aplicativo deve ser capaz de armazenar ao menos 1000 agendamentos sem perda de desempenho significativo.
 
 **RNF 03 - Interface de Usuário (UI)**:
    - A interface deve ser responsiva e adaptável a diferentes tamanhos de tela, garantindo uma boa experiência em smartphones e tablets.
