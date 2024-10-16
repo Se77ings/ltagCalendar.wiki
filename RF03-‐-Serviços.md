@@ -13,7 +13,7 @@ Efeitos colaterais | - Nenhum.
 
 
 
-### Serviços
+### Diagrama de sequência
 
 ```mermaid
 sequenceDiagram
