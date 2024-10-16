@@ -11,7 +11,7 @@
 | **Pós-condição**       | - Nenhum. |
 | **Efeitos colaterais** | Nenhum. |
 
-## Calendário
+## Diagrama de sequência
 
 ```mermaid
 sequenceDiagram
