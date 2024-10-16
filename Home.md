@@ -37,3 +37,5 @@
 - Requisitos não Funcionais
   - RNF 03 e 05 - não são verificáveis
   - RNF 06 - não é não funcional.
+
+Em relação aos requisitos 03 e 05 que não são funcionais,é porque não está tendo uma métrica para ser medida os requisitos, como por exemplo a quantidade de cliques que o calendario tem que responder e já selecionar uma data, e na compatibilidade do android eu tenho que especificar as versões que o aplicativo deve rodar, não posso colocar que deve rodar enm todas pois não sabemos quais são todas.
