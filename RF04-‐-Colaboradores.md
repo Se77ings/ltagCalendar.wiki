@@ -12,7 +12,7 @@ Pós-condição | - Criação: Novo registro adicionado à tabela Colaborador.- 
 Efeitos colaterais | - Nenhum.
 
 
-### Colaboradores
+### Diagrama de sequência
 
 ```mermaid
 sequenceDiagram
