@@ -9,9 +9,11 @@ classDiagram
         +Date data
         +Time hora
         +Boolean finalizado
-        +CriarAgendamento()
-        +RealizarAtendimento()
+        +AdicionarAgendamento()
+        +RealizarAtendimentoAsync()
+        +AdicionarAgendamento()
         +ObterAgendamentos()
+        +ObterServicosColaboradoresPorAgendamentoAsync()
         +RemoverAgendamento()
         +AtualizarAgendamento()
         +ObterAgendamentosPaginado()
