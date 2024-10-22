@@ -12,9 +12,9 @@
    - O aplicativo deve ser simples de operar, com no máximo 3 toques para acessar qualquer funcionalidade principal (ex: cadastrar um agendamento ou visualizar um dia específico no calendário).
 
 **RNF 04 - Manutenções**:
-O sistema deve ser simples de manter, atualizar e corrigir em casos necessários.<br>
+   - O sistema deve ser simples de manter, atualizar e corrigir em casos necessários.<br>
 
 **RNF 05 - Confiabilidade**:
-O sistema deve fornecer valores verdadeiros e precisos em relação aos dados que são obtidos através do banco de dados.<br>
+   - O sistema deve fornecer valores verdadeiros e precisos em relação aos dados que são obtidos através do banco de dados.<br>
 
 
