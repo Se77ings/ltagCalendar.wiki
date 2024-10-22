@@ -1,7 +1,7 @@
 ## Documentação:
 
 #### Introdução e Motivação
-- [Introdução LTAG](https://github.com/Se77ings/ltagCalendar/wiki/Casos-de-Uso)
+- [Introdução LTAG](https://github.com/Se77ings/ltagCalendar/wiki/Introdu%C3%A7%C3%A3o)
 
 #### Arquitetura do Sistema
 - [Arquitetura do Sistema](https://github.com/Se77ings/ltagCalendar/wiki/Arquitetura-do-Sistema)
