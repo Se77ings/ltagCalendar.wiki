@@ -8,14 +8,13 @@
    - Todos os dados de agendamentos devem ser armazenados localmente no dispositivo, garantindo acesso offline.
    - O aplicativo deve ser capaz de armazenar ao menos 1000 agendamentos sem perda de desempenho significativo.
 
-**RNF 03 - Interface de Usuário (UI)**:
-   - A interface deve ser responsiva e adaptável a diferentes tamanhos de tela, garantindo uma boa experiência em smartphones e tablets.
-   - A exibição do calendário deve ser intuitiva e fácil de navegar, permitindo que o usuário selecione rapidamente uma data.
-
-**RNF 04 - Usabilidade**:
+**RNF 03 - Usabilidade**:
    - O aplicativo deve ser simples de operar, com no máximo 3 toques para acessar qualquer funcionalidade principal (ex: cadastrar um agendamento ou visualizar um dia específico no calendário).
 
-**RNF 05 - Compatibilidade**:
-   - O aplicativo deve ser compatível com as principais versões do sistema operacional móvel (Android e iOS) utilizadas pelos usuários.
+**RNF 04 - Manutenções**:
+O sistema deve ser simples de manter, atualizar e corrigir em casos necessários.<br>
+
+**RNF 05 - Confiabilidade**:
+O sistema deve fornecer valores verdadeiros e precisos em relação aos dados que são obtidos através do banco de dados.<br>
 
 
