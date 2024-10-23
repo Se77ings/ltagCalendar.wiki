@@ -4,10 +4,10 @@ classDiagram
         +id: int
         +nome: string
         +telefone: string
-        +data: string
-        +hora: string
-        +servicos: Servico[]
-        +colaboradores: Colaborador[]
+        +data: Date
+        +hora: Time
+        +servicos: List<Servico>
+        +colaboradores: List<Colaborador>
     }
 
     class Servico {
@@ -19,76 +19,76 @@ classDiagram
     class Colaborador {
         +id: int
         +nome: string
-        +servicos: Servico[]
+        +servicos: List<Servico>
     }
 
     class AgendamentoService {
         +adicionarAgendamento(agendamento)
-        +RealizarAtendimentoAsync(agendamento)
-        +VerificarDuplicadosAsync(data, hora)
-        +AtualizarAgendamentoAsync(agendamento)
-        +obterAgendamentos()
-        +obterServicosColaboradoresPorAgendamentoAsync(id)
-        +ObterAgendamentosPaginadoAsync(limit, offset)
-        +RemoverAgendamentoAsync(id)
+        +realizarAtendimento(agendamento)
+        +verificarDuplicados(data, hora)
+        +atualizarAgendamento(agendamento)
+        +obterAgendamentos(): List<Agendamento>
+        +obterServicosColaboradoresPorAgendamento(id): List<Servico>
+        +obterAgendamentosPaginado(limit, offset): List<Agendamento>
+        +removerAgendamento(id)
     }
 
     class ColaboradorService {
         +adicionarColaborador(colaborador)
-        +AtualizarColaboradorAsync(colaborador)
-        +RemoverColaboradorAsync(id)
-        +ObterColaboradoresPorServicoAsync(servicoId)
-        +ObterTodosColaboradoresAsync()
-        +ObterTodosColaboradoresComServicosAsync()
+        +atualizarColaborador(colaborador)
+        +removerColaborador(id)
+        +obterColaboradoresPorServico(servicoId): List<Colaborador>
+        +obterTodosColaboradores(): List<Colaborador>
+        +obterTodosColaboradoresComServicos(): List<Colaborador>
     }
 
     class ServicoService {
         +adicionarServico(servico)
-        +AtualizarServicoAsync(servico)
-        +DesabilitarServicoAsync(id)
-        +VincularServicoColaboradorAsync(servicoId, colaboradorId, afinidade)
-        +ObterServicosPorColaboradorAsync(colaboradorId)
-        +ObterTodosServicosAsync()
-        +ObterTodosServicosAtivosAsync()
-        +ExisteAtendimentoComServicoAsync(servicoId)
-        +ExisteServicoComColaboradorAsync(servicoId)
+        +atualizarServico(servico)
+        +desabilitarServico(id)
+        +vincularServicoColaborador(servicoId, colaboradorId, afinidade)
+        +obterServicosPorColaborador(colaboradorId): List<Servico>
+        +obterTodosServicos(): List<Servico>
+        +obterTodosServicosAtivos(): List<Servico>
+        +existeAtendimentoComServico(servicoId): bool
+        +existeServicoComColaborador(servicoId): bool
     }
 
     class AgendamentoRepository {
-        +CriarAgendamento(agendamento)
-        +AtualizarAgendamento(agendamento)
-        +DesvincularAgendamentoServicos(agendamentoId)
-        +DesvincularAtendimentoColaboradores(agendamentoId)
-        +ObterAgendamentos()
-        +ObterAgendamentosPaginado(pagina, limite)
-        +RealizarAtendimento(request)
-        +RemoverAgendamento(id)
-        +VerificarDuplicados(data, hora, id)
-        +VincularAgendamentoServicos(agendamentoId, servicoId)
-        +VincularAtendimentoColaboradores(agendamentoId, colaboradorId)
-        +obterServicosColaboradoresPorAgendamento(agendamentoId)
+        +criarAgendamento(agendamento)
+        +atualizarAgendamento(agendamento)
+        +desvincularAgendamentoServicos(agendamentoId)
+        +desvincularAtendimentoColaboradores(agendamentoId)
+        +obterAgendamentos(): List<Agendamento>
+        +obterAgendamentosPaginado(pagina, limite): List<Agendamento>
+        +realizarAtendimento(request)
+        +removerAgendamento(id)
+        +verificarDuplicados(data, hora, id): bool
+        +vincularAgendamentoServicos(agendamentoId, servicoId)
+        +vincularAtendimentoColaboradores(agendamentoId, colaboradorId)
+        +obterServicosColaboradoresPorAgendamento(agendamentoId): List<Servico>
     }
 
     class ColaboradorRepository {
-        +CriarColaborador(colaborador)
-        +AtualizarColaborador(colaborador)
-        +ObterColaboradoresPorServico(servicoId)
-        +ObterColaboradores()
-        +RemoverColaborador(id)
+        +criarColaborador(colaborador)
+        +atualizarColaborador(colaborador)
+        +obterColaboradoresPorServico(servicoId): List<Colaborador>
+        +obterColaboradores(): List<Colaborador>
+        +removerColaborador(id)
     }
 
     class ServicoRepository {
-        +CriarServico(servico)
-        +AtualizarServico(servico)
-        +DesabilitarServico(id)
-        +ObterServicosFavoritosAtivos()
-        +ObterServicosPorColaborador(colaboradorId)
-        +ObterServicosPorFavorito()
-        +VincularServicoColaborador(request)
-        +DesvincularServicoColaborador(request)
-        +DesvincularTodosServicosColaborador(request)
-        +ExisteAtendimentoComServico(servicoId)
-        +ExisteServicoComColaborador(servicoId)
+        +criarServico(servico)
+        +atualizarServico(servico)
+        +desabilitarServico(id)
+        +obterServicosFavoritosAtivos(): List<Servico>
+        +obterServicosPorColaborador(colaboradorId): List<Servico>
+        +obterServicosPorFavorito(): List<Servico>
+        +vincularServicoColaborador(request)
+        +desvincularServicoColaborador(request)
+        +desvincularTodosServicosColaborador(request)
+        +existeAtendimentoComServico(servicoId): bool
+        +existeServicoComColaborador(servicoId): bool
     }
 
     Agendamento "1" -- "*" Servico : contém >
