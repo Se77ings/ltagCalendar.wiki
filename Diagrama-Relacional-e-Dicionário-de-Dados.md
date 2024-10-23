@@ -29,12 +29,12 @@ erDiagram
         int ColaboradorId FK
     }
 
-    AGENDAMENTO_SERVIcOS {
+    AGENDAMENTOSERVICOS {
         int AgendamentoId FK
         int ServicoId FK
     }
 
-    SERVIÇOS_POR_COLABORADOR {
+    SERVIÇOSPORCOLABORADOR {
         int ServicoId FK
         int ColaboradorId FK
         int Afinidade
