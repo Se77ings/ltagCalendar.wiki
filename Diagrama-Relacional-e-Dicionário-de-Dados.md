@@ -2,77 +2,58 @@
 
 ```mermaid
 classDiagram
-    %% Classes
-
     class Agendamento {
-        +Integer id
-        +String nome
-        +String telefone
-        +Date data
-        +Time hora
-        +Boolean finalizado
-        +CriarAgendamento()
-        +RealizarAtendimento()
-        +ObterAgendamentos()
-        +RemoverAgendamento()
-        +AtualizarAgendamento()
-        +ObterAgendamentosPaginado()
-        +VerificarDuplicados()
-    }
-
-    class Servico {
-        +Integer id
-        +String nome
-        +String descricao
-        +Boolean favorito
-        +CriarServico()
-        +ObterServicosPorFavorito()
-        +ExisteAtendimentoComServico()
-        +RemoverServico()
-        +AtualizarServico()
-        +VincularServicoColaborador()
+        +int id
+        +string nome
+        +string telefone
+        +string data
+        +string hora
+        +List<Servico> servico
+        +List<Colaborador> Colaboradores
+        +validarAgendamento()
     }
 
     class Colaborador {
-        +Integer id
-        +String nome
-        +adicionar()
-        +ObterColaboradores()
-        +RemoverColaborador()
-        +AtualizarColaborador(servicoId: Integer, afinidade: Integer)
+        +int id
+        +string nome
+        +List<Servico> servicos
+        +validarColaborador()
     }
 
-    class AgendamentoServicos {
-        +Integer id
-        +Integer agendamentoId
-        +Integer servicoId
-        +VincularAgendamentoServicos(agendamentoId: Integer, servicoId: Integer)
-        +desassociarServico(agendamentoId: Integer, servicoId: Integer)
+    class Servico {
+        +int id
+        +string nome
+        +string descricao
+        +validarServico()
     }
 
-    class AgendamentoColaborador {
-        +Integer id
-        +Integer agendamentoId
-        +Integer colaboradorId
-        +VincularAtendimentoColaboradores()
+    class AgendamentoService {
+        +adicionarAgendamento(agendamento: Agendamento)
+        +RealizarAtendimentoAsync(agendamento: Agendamento)
+        +AtualizarAgendamentoAsync(agendamento: Agendamento)
+        +obterAgendamentos(): List<Agendamento>
+        +RemoverAgendamentoAsync(id: int)
+        +VerificarDuplicadosAsync(data: string, hora: string)
     }
 
-    class ServicosPorColaborador {
-        +Integer id
-        +Integer servicoId
-        +Integer colaboradorId
-        +Integer afinidade
-        +ObterServicosPorColaborador(servicoId: Integer, colaboradorId: Integer, afinidade: Integer)
+    class ColaboradorService {
+        +adicionarColaborador(colaborador: Colaborador)
+        +AtualizarColaboradorAsync(colaborador: Colaborador)
+        +RemoverColaboradorAsync(id: int)
+        +ObterColaboradoresPorServicoAsync(servicoId: int): List<Colaborador>
     }
 
-    %% Relacionamentos
+    class ServicoService {
+        +adicionarServico(servico: Servico)
+        +AtualizarServicoAsync(servico: Servico)
+        +DesabilitarServicoAsync(id: int)
+        +ObterServicosPorColaboradorAsync(colaboradorId: int): List<Servico>
+    }
 
-    Agendamento "1" -- "*" AgendamentoServicos : inclui
-    Servico "1" -- "*" AgendamentoServicos : incluído em
-    Agendamento "1" -- "*" AgendamentoColaborador : envolve
-    Colaborador "1" -- "*" AgendamentoColaborador : participa de
-    Servico "1" -- "*" ServicosPorColaborador : associado a
-    Colaborador "1" -- "*" ServicosPorColaborador : associado a
+    Agendamento "1" --> "*" Colaborador : has
+    Agendamento "1" --> "*" Servico : has
+    Colaborador "1" --> "*" Servico : vinculado a
+
 ```
 
 
