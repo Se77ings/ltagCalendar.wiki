@@ -69,5 +69,11 @@ classDiagram
         +ExisteServicoComColaborador(servicoId)
     }
 
+AgendamentoService --> AgendamentoRepository
+    ColaboradorService --> ColaboradorRepository
+    ServicoService --> ServicoRepository
+
+    AgendamentoRepository "1" -- "*" ServicoRepository : Vincula
+    AgendamentoRepository "1" -- "*" ColaboradorRepository : Vincula
 
 ```
