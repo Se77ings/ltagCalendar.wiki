@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
     class AgendamentoService {
         +adicionarAgendamento(agendamento)
@@ -70,3 +71,4 @@ classDiagram
     AgendamentoService --> AgendamentoRepository
     ColaboradorService --> ColaboradorRepository
     ServicoService --> ServicoRepository
+```
