@@ -44,7 +44,7 @@ erDiagram
     COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "trabalha em"
     
     AGENDAMENTO ||--o{ AGENDAMENTO_SERVICOS : "inclui"
-    SERVICO ||--o{ AGENDAMENTO_SERVIÇOS : "é parte de"
+    SERVICO ||--o{ AGENDAMENTO_SERVICOS : "é parte de"
     
     SERVICO ||--o{ SERVICOS_POR_COLABORADOR : "disponível para"
     COLABORADOR ||--o{ SERVICOS_POR_COLABORADOR : "oferece"
