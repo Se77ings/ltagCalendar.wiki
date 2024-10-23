@@ -1,6 +1,5 @@
 ## Diagrama Relacional
 
-```mermaid
 erDiagram
     AGENDAMENTO {
         int id PK
@@ -10,7 +9,7 @@ erDiagram
         time Hora
         boolean Finalizado
     }
-
+    
     COLABORADOR {
         int id PK
         string Nome
@@ -40,26 +39,14 @@ erDiagram
         int Afinidade
     }
 
-    ATENDIMENTO {
-        int id PK
-        int AgendamentoId FK
-        date DataAtendimento
-        time HoraAtendimento
-        boolean Concluido
-    }
-
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
-    COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "participa"
+    COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "trabalha em"
     
     AGENDAMENTO ||--o{ AGENDAMENTO_SERVIÇOS : "inclui"
-    SERVICO ||--o{ AGENDAMENTO_SERVIÇOS : "oferecido"
+    SERVICO ||--o{ AGENDAMENTO_SERVIÇOS : "é parte de"
     
-    SERVICO ||--o{ SERVIÇOS_POR_COLABORADOR : "associado"
-    COLABORADOR ||--o{ SERVIÇOS_POR_COLABORADOR : "associado"
-    
-    AGENDAMENTO ||--o{ ATENDIMENTO : "gerado"
-
-```
+    SERVICO ||--o{ SERVIÇOS_POR_COLABORADOR : "disponível para"
+    COLABORADOR ||--o{ SERVIÇOS_POR_COLABORADOR : "oferece"
 
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
