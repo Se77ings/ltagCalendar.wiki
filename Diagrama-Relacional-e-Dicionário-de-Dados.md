@@ -43,11 +43,11 @@ erDiagram
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
     COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "trabalha em"
     
-    AGENDAMENTO ||--o{ AGENDAMENTO_SERVIÇOS : "inclui"
+    AGENDAMENTO ||--o{ AGENDAMENTO_SERVICOS : "inclui"
     SERVICO ||--o{ AGENDAMENTO_SERVIÇOS : "é parte de"
     
-    SERVICO ||--o{ SERVIÇOS_POR_COLABORADOR : "disponível para"
-    COLABORADOR ||--o{ SERVIÇOS_POR_COLABORADOR : "oferece"
+    SERVICO ||--o{ SERVICOS_POR_COLABORADOR : "disponível para"
+    COLABORADOR ||--o{ SERVICOS_POR_COLABORADOR : "oferece"
 ```
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
