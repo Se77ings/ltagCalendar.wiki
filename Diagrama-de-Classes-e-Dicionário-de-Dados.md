@@ -68,7 +68,14 @@ classDiagram
         +ExisteServicoComColaborador(servicoId)
     }
 
-    AgendamentoService --> AgendamentoRepository
-    ColaboradorService --> ColaboradorRepository
-    ServicoService --> ServicoRepository
+   Agendamento "1" -- "*" AgendamentoServicos : inclui
+    Servico "1" -- "*" AgendamentoServicos : incluído em
+    Agendamento "1" -- "*" AgendamentoColaborador : envolve
+    Colaborador "1" -- "*" AgendamentoColaborador : participa de
+    Servico "1" -- "*" ServicosPorColaborador : associado a
+    Colaborador "1" -- "*" ServicosPorColaborador : associado a
+
+    Agendamento "1" -- "1" AgendamentoRepository : usa
+    Colaborador "1" -- "1" ColaboradorRepository : usa
+    Servico "1" -- "1" ServicoRepository : usa
 ```
