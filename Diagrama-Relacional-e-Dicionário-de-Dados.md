@@ -1,5 +1,6 @@
 ## Diagrama Relacional
 
+```mermaid
 erDiagram
     AGENDAMENTO {
         int id PK
@@ -47,7 +48,7 @@ erDiagram
     
     SERVICO ||--o{ SERVIÇOS_POR_COLABORADOR : "disponível para"
     COLABORADOR ||--o{ SERVIÇOS_POR_COLABORADOR : "oferece"
-
+```
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
 
