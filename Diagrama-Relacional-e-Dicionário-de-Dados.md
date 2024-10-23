@@ -34,7 +34,7 @@ erDiagram
         int ServicoId FK
     }
 
-    SERVIÇOSPORCOLABORADOR {
+    SERVICOSPORCOLABORADOR {
         int ServicoId FK
         int ColaboradorId FK
         int Afinidade
