@@ -69,4 +69,5 @@ classDiagram
         +ExisteServicoComColaborador(servicoId)
     }
 
+
 ```
