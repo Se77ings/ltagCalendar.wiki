@@ -1,5 +1,27 @@
 ```mermaid
 classDiagram
+    class Agendamento {
+        +id: int
+        +nome: string
+        +telefone: string
+        +data: string
+        +hora: string
+        +servicos: Servico[]
+        +colaboradores: Colaborador[]
+    }
+
+    class Servico {
+        +id: int
+        +nome: string
+        +descricao: string
+    }
+
+    class Colaborador {
+        +id: int
+        +nome: string
+        +servicos: Servico[]
+    }
+
     class AgendamentoService {
         +adicionarAgendamento(agendamento)
         +RealizarAtendimentoAsync(agendamento)
@@ -69,84 +91,106 @@ classDiagram
         +ExisteServicoComColaborador(servicoId)
     }
 
-AgendamentoService --> AgendamentoRepository
-    ColaboradorService --> ColaboradorRepository
-    ServicoService --> ServicoRepository
-
-    AgendamentoRepository "1" -- "*" ServicoRepository : Vincula
-    AgendamentoRepository "1" -- "*" ColaboradorRepository : Vincula
+    Agendamento "1" -- "*" Servico : contém >
+    Agendamento "1" -- "*" Colaborador : vincula >
+    Colaborador "*" -- "*" Servico : vincula >
+    AgendamentoService "1" -- "*" Agendamento : gerencia >
+    ColaboradorService "1" -- "*" Colaborador : gerencia >
+    ServicoService "1" -- "*" Servico : gerencia >
+    AgendamentoService "1" --> AgendamentoRepository : usa >
+    ColaboradorService "1" --> ColaboradorRepository : usa >
+    ServicoService "1" --> ServicoRepository : usa >
 
 ```
-
 # Dicionário de Dados
 
-## Classes e Métodos
+## 1. Agendamento
+- **id**: `int` - Identificador único do agendamento.
+- **nome**: `string` - Nome do cliente que agendou.
+- **telefone**: `string` - Telefone de contato do cliente.
+- **data**: `string` - Data do agendamento (formato sugerido: YYYY-MM-DD).
+- **hora**: `string` - Hora do agendamento (formato sugerido: HH:MM).
+- **servicos**: `Servico[]` - Lista de serviços associados ao agendamento.
+- **colaboradores**: `Colaborador[]` - Lista de colaboradores associados ao agendamento.
 
-### AgendamentoService
-- **adicionarAgendamento(agendamento)**: Adiciona um novo agendamento ao sistema.
-- **RealizarAtendimentoAsync(agendamento)**: Realiza um atendimento de forma assíncrona para um agendamento específico.
-- **VerificarDuplicadosAsync(data, hora)**: Verifica se já existe um agendamento para a data e hora especificadas.
-- **AtualizarAgendamentoAsync(agendamento)**: Atualiza os detalhes de um agendamento existente.
-- **obterAgendamentos()**: Retorna a lista de todos os agendamentos.
-- **obterServicosColaboradoresPorAgendamentoAsync(id)**: Obtém os serviços e colaboradores relacionados a um agendamento específico.
-- **ObterAgendamentosPaginadoAsync(limit, offset)**: Retorna uma lista paginada de agendamentos.
-- **RemoverAgendamentoAsync(id)**: Remove um agendamento pelo seu ID.
+## 2. Servico
+- **id**: `int` - Identificador único do serviço.
+- **nome**: `string` - Nome do serviço.
+- **descricao**: `string` - Descrição detalhada do serviço.
 
-### ColaboradorService
-- **adicionarColaborador(colaborador)**: Adiciona um novo colaborador ao sistema.
-- **AtualizarColaboradorAsync(colaborador)**: Atualiza os detalhes de um colaborador existente.
-- **RemoverColaboradorAsync(id)**: Remove um colaborador pelo seu ID.
-- **ObterColaboradoresPorServicoAsync(servicoId)**: Obtém colaboradores associados a um serviço específico.
-- **ObterTodosColaboradoresAsync()**: Retorna a lista de todos os colaboradores.
-- **ObterTodosColaboradoresComServicosAsync()**: Retorna todos os colaboradores junto com seus serviços.
+## 3. Colaborador
+- **id**: `int` - Identificador único do colaborador.
+- **nome**: `string` - Nome do colaborador.
+- **servicos**: `Servico[]` - Lista de serviços que o colaborador pode realizar.
 
-### ServicoService
-- **adicionarServico(servico)**: Adiciona um novo serviço ao sistema.
-- **AtualizarServicoAsync(servico)**: Atualiza os detalhes de um serviço existente.
-- **DesabilitarServicoAsync(id)**: Desabilita um serviço pelo seu ID.
-- **VincularServicoColaboradorAsync(servicoId, colaboradorId, afinidade)**: Vincula um serviço a um colaborador com um nível de afinidade.
-- **ObterServicosPorColaboradorAsync(colaboradorId)**: Obtém serviços associados a um colaborador específico.
-- **ObterTodosServicosAsync()**: Retorna a lista de todos os serviços.
-- **ObterTodosServicosAtivosAsync()**: Retorna apenas os serviços ativos.
-- **ExisteAtendimentoComServicoAsync(servicoId)**: Verifica se há atendimentos associados a um serviço.
-- **ExisteServicoComColaboradorAsync(servicoId)**: Verifica se um serviço está associado a algum colaborador.
+## 4. AgendamentoService
+- **adicionarAgendamento(agendamento)**: Método para adicionar um novo agendamento.
+- **RealizarAtendimentoAsync(agendamento)**: Método para realizar atendimento de um agendamento de forma assíncrona.
+- **VerificarDuplicadosAsync(data, hora)**: Método para verificar se já existe um agendamento na mesma data e hora.
+- **AtualizarAgendamentoAsync(agendamento)**: Método para atualizar um agendamento existente.
+- **obterAgendamentos()**: Método para obter todos os agendamentos.
+- **obterServicosColaboradoresPorAgendamentoAsync(id)**: Método para obter serviços e colaboradores de um agendamento específico.
+- **ObterAgendamentosPaginadoAsync(limit, offset)**: Método para obter agendamentos de forma paginada.
+- **RemoverAgendamentoAsync(id)**: Método para remover um agendamento.
 
-### AgendamentoRepository
-- **CriarAgendamento(agendamento)**: Cria um novo agendamento no repositório.
-- **AtualizarAgendamento(agendamento)**: Atualiza um agendamento existente no repositório.
-- **DesvincularAgendamentoServicos(agendamentoId)**: Desvincula serviços de um agendamento.
-- **DesvincularAtendimentoColaboradores(agendamentoId)**: Desvincula colaboradores de um agendamento.
-- **ObterAgendamentos()**: Retorna todos os agendamentos do repositório.
-- **ObterAgendamentosPaginado(pagina, limite)**: Retorna agendamentos em formato paginado.
-- **RealizarAtendimento(request)**: Registra um atendimento no repositório.
-- **RemoverAgendamento(id)**: Remove um agendamento pelo ID.
-- **VerificarDuplicados(data, hora, id)**: Verifica duplicidade de agendamentos no repositório.
-- **VincularAgendamentoServicos(agendamentoId, servicoId)**: Vincula serviços a um agendamento.
-- **VincularAtendimentoColaboradores(agendamentoId, colaboradorId)**: Vincula colaboradores a um agendamento.
-- **obterServicosColaboradoresPorAgendamento(agendamentoId)**: Obtém serviços e colaboradores associados a um agendamento.
+## 5. ColaboradorService
+- **adicionarColaborador(colaborador)**: Método para adicionar um novo colaborador.
+- **AtualizarColaboradorAsync(colaborador)**: Método para atualizar um colaborador existente.
+- **RemoverColaboradorAsync(id)**: Método para remover um colaborador.
+- **ObterColaboradoresPorServicoAsync(servicoId)**: Método para obter colaboradores que podem realizar um serviço específico.
+- **ObterTodosColaboradoresAsync()**: Método para obter todos os colaboradores.
+- **ObterTodosColaboradoresComServicosAsync()**: Método para obter todos os colaboradores junto com os serviços que realizam.
 
-### ColaboradorRepository
-- **CriarColaborador(colaborador)**: Cria um novo colaborador no repositório.
-- **AtualizarColaborador(colaborador)**: Atualiza um colaborador existente no repositório.
-- **ObterColaboradoresPorServico(servicoId)**: Obtém colaboradores associados a um serviço.
-- **ObterColaboradores()**: Retorna todos os colaboradores do repositório.
-- **RemoverColaborador(id)**: Remove um colaborador pelo ID.
+## 6. ServicoService
+- **adicionarServico(servico)**: Método para adicionar um novo serviço.
+- **AtualizarServicoAsync(servico)**: Método para atualizar um serviço existente.
+- **DesabilitarServicoAsync(id)**: Método para desabilitar um serviço.
+- **VincularServicoColaboradorAsync(servicoId, colaboradorId, afinidade)**: Método para vincular um serviço a um colaborador.
+- **ObterServicosPorColaboradorAsync(colaboradorId)**: Método para obter serviços de um colaborador específico.
+- **ObterTodosServicosAsync()**: Método para obter todos os serviços.
+- **ObterTodosServicosAtivosAsync()**: Método para obter todos os serviços ativos.
+- **ExisteAtendimentoComServicoAsync(servicoId)**: Método para verificar se existe atendimento relacionado a um serviço.
+- **ExisteServicoComColaboradorAsync(servicoId)**: Método para verificar se um serviço está vinculado a um colaborador.
 
-### ServicoRepository
-- **CriarServico(servico)**: Cria um novo serviço no repositório.
-- **AtualizarServico(servico)**: Atualiza um serviço existente no repositório.
-- **DesabilitarServico(id)**: Desabilita um serviço pelo ID.
-- **ObterServicosFavoritosAtivos()**: Obtém serviços favoritos que estão ativos.
-- **ObterServicosPorColaborador(colaboradorId)**: Obtém serviços associados a um colaborador.
-- **ObterServicosPorFavorito()**: Obtém serviços marcados como favoritos.
-- **VincularServicoColaborador(request)**: Vincula um serviço a um colaborador.
-- **DesvincularServicoColaborador(request)**: Desvincula um serviço de um colaborador.
-- **DesvincularTodosServicosColaborador(request)**: Desvincula todos os serviços de um colaborador.
-- **ExisteAtendimentoComServico(servicoId)**: Verifica se há atendimentos associados a um serviço.
-- **ExisteServicoComColaborador(servicoId)**: Verifica se um serviço está associado a um colaborador.
+## 7. AgendamentoRepository
+- **CriarAgendamento(agendamento)**: Método para criar um novo agendamento.
+- **AtualizarAgendamento(agendamento)**: Método para atualizar um agendamento existente.
+- **DesvincularAgendamentoServicos(agendamentoId)**: Método para desvincular serviços de um agendamento.
+- **DesvincularAtendimentoColaboradores(agendamentoId)**: Método para desvincular colaboradores de um agendamento.
+- **ObterAgendamentos()**: Método para obter todos os agendamentos.
+- **ObterAgendamentosPaginado(pagina, limite)**: Método para obter agendamentos de forma paginada.
+- **RealizarAtendimento(request)**: Método para registrar o atendimento de um agendamento.
+- **RemoverAgendamento(id)**: Método para remover um agendamento.
+- **VerificarDuplicados(data, hora, id)**: Método para verificar agendamentos duplicados.
+- **VincularAgendamentoServicos(agendamentoId, servicoId)**: Método para vincular serviços a um agendamento.
+- **VincularAtendimentoColaboradores(agendamentoId, colaboradorId)**: Método para vincular colaboradores a um agendamento.
+- **obterServicosColaboradoresPorAgendamento(agendamentoId)**: Método para obter serviços e colaboradores de um agendamento.
+
+## 8. ColaboradorRepository
+- **CriarColaborador(colaborador)**: Método para criar um novo colaborador.
+- **AtualizarColaborador(colaborador)**: Método para atualizar um colaborador existente.
+- **ObterColaboradoresPorServico(servicoId)**: Método para obter colaboradores que realizam um serviço específico.
+- **ObterColaboradores()**: Método para obter todos os colaboradores.
+- **RemoverColaborador(id)**: Método para remover um colaborador.
+
+## 9. ServicoRepository
+- **CriarServico(servico)**: Método para criar um novo serviço.
+- **AtualizarServico(servico)**: Método para atualizar um serviço existente.
+- **DesabilitarServico(id)**: Método para desabilitar um serviço.
+- **ObterServicosFavoritosAtivos()**: Método para obter serviços favoritos ativos.
+- **ObterServicosPorColaborador(colaboradorId)**: Método para obter serviços associados a um colaborador específico.
+- **ObterServicosPorFavorito()**: Método para obter serviços favoritos.
+- **VincularServicoColaborador(request)**: Método para vincular um serviço a um colaborador.
+- **DesvincularServicoColaborador(request)**: Método para desvincular um serviço de um colaborador.
+- **DesvincularTodosServicosColaborador(request)**: Método para desvincular todos os serviços de um colaborador.
+- **ExisteAtendimentoComServico(servicoId)**: Método para verificar se existe atendimento relacionado a um serviço.
+- **ExisteServicoComColaborador(servicoId)**: Método para verificar se um serviço está vinculado a um colaborador.
 
 ## Relacionamentos
-- **AgendamentoService** usa **AgendamentoRepository**.
-- **ColaboradorService** usa **ColaboradorRepository**.
-- **ServicoService** usa **ServicoRepository**.
-- **AgendamentoRepository** tem uma relação de vinculação com múltiplos **ServicoRepository** e **ColaboradorRepository**.
+- **Agendamento contém Servicos**: Um agendamento pode ter vários serviços.
+- **Agendamento vincula Colaboradores**: Um agendamento pode estar associado a vários colaboradores.
+- **Colaborador vincula Servicos**: Um colaborador pode estar vinculado a vários serviços.
+- **AgendamentoService gerencia Agendamentos**: O serviço de agendamento gerencia os agendamentos.
+- **ColaboradorService gerencia Colaboradores**: O serviço de colaboradores gerencia os colaboradores.
+- **ServicoService gerencia Servicos**: O serviço de serviços gerencia os serviços.
+- **Serviços e Repositórios**: Cada serviço utiliza seu respectivo repositório para persistência de dados.
