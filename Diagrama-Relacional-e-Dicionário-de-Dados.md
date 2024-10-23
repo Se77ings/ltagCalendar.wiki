@@ -55,7 +55,7 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 # Dicionário de Dados
 
 ## 1. AGENDAMENTO
-- **Descrição**: Representa um agendamento feito pelo cliente.
+- **Descrição**: Representa um agendamento feito pelo usuário.
 - **Atributos**:
   - **id** (int, PK): Identificador único do agendamento.
   - **Nome** (string): Nome do cliente que fez o agendamento.
