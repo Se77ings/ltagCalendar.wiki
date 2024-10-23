@@ -1,107 +1,63 @@
 ## Diagrama Relacional
 
 ```mermaid
-classDiagram
-    class Agendamento {
-        +id: int
-        +nome: string
-        +telefone: string
-        +data: string
-        +hora: string
-        +servicos: Servico[]
-        +colaboradores: Colaborador[]
+erDiagram
+    AGENDAMENTO {
+        int id PK
+        string Nome
+        string Telefone
+        date Data
+        time Hora
+        boolean Finalizado
     }
 
-    class Servico {
-        +id: int
-        +nome: string
-        +descricao: string
+    COLABORADOR {
+        int id PK
+        string Nome
     }
 
-    class Colaborador {
-        +id: int
-        +nome: string
-        +servicos: Servico[]
+    SERVICO {
+        int id PK
+        string Nome
+        string Descricao
+        boolean Favorito
+        boolean Desabilitado
     }
 
-    class AgendamentoService {
-        +adicionarAgendamento(agendamento)
-        +RealizarAtendimentoAsync(agendamento)
-        +VerificarDuplicadosAsync(data, hora)
-        +AtualizarAgendamentoAsync(agendamento)
-        +obterAgendamentos()
-        +obterServicosColaboradoresPorAgendamentoAsync(id)
-        +ObterAgendamentosPaginadoAsync(limit, offset)
-        +RemoverAgendamentoAsync(id)
+    AGENDAMENTO_COLABORADOR {
+        int AgendamentoId FK
+        int ColaboradorId FK
     }
 
-    class ColaboradorService {
-        +adicionarColaborador(colaborador)
-        +AtualizarColaboradorAsync(colaborador)
-        +RemoverColaboradorAsync(id)
-        +ObterColaboradoresPorServicoAsync(servicoId)
-        +ObterTodosColaboradoresAsync()
-        +ObterTodosColaboradoresComServicosAsync()
+    AGENDAMENTO_SERVIÇOS {
+        int AgendamentoId FK
+        int ServicoId FK
     }
 
-    class ServicoService {
-        +adicionarServico(servico)
-        +AtualizarServicoAsync(servico)
-        +DesabilitarServicoAsync(id)
-        +VincularServicoColaboradorAsync(servicoId, colaboradorId, afinidade)
-        +ObterServicosPorColaboradorAsync(colaboradorId)
-        +ObterTodosServicosAsync()
-        +ObterTodosServicosAtivosAsync()
-        +ExisteAtendimentoComServicoAsync(servicoId)
-        +ExisteServicoComColaboradorAsync(servicoId)
+    SERVIÇOS_POR_COLABORADOR {
+        int ServicoId FK
+        int ColaboradorId FK
+        int Afinidade
     }
 
-    class AgendamentoRepository {
-        +CriarAgendamento(agendamento)
-        +AtualizarAgendamento(agendamento)
-        +DesvincularAgendamentoServicos(agendamentoId)
-        +DesvincularAtendimentoColaboradores(agendamentoId)
-        +ObterAgendamentos()
-        +ObterAgendamentosPaginado(pagina, limite)
-        +RealizarAtendimento(request)
-        +RemoverAgendamento(id)
-        +VerificarDuplicados(data, hora, id)
-        +VincularAgendamentoServicos(agendamentoId, servicoId)
-        +VincularAtendimentoColaboradores(agendamentoId, colaboradorId)
-        +obterServicosColaboradoresPorAgendamento(agendamentoId)
+    ATENDIMENTO {
+        int id PK
+        int AgendamentoId FK
+        date DataAtendimento
+        time HoraAtendimento
+        boolean Concluido
     }
 
-    class ColaboradorRepository {
-        +CriarColaborador(colaborador)
-        +AtualizarColaborador(colaborador)
-        +ObterColaboradoresPorServico(servicoId)
-        +ObterColaboradores()
-        +RemoverColaborador(id)
-    }
-
-    class ServicoRepository {
-        +CriarServico(servico)
-        +AtualizarServico(servico)
-        +DesabilitarServico(id)
-        +ObterServicosFavoritosAtivos()
-        +ObterServicosPorColaborador(colaboradorId)
-        +ObterServicosPorFavorito()
-        +VincularServicoColaborador(request)
-        +DesvincularServicoColaborador(request)
-        +DesvincularTodosServicosColaborador(request)
-        +ExisteAtendimentoComServico(servicoId)
-        +ExisteServicoComColaborador(servicoId)
-    }
-
-    Agendamento "1" -- "*" Servico : contém >
-    Agendamento "1" -- "*" Colaborador : vincula >
-    Colaborador "*" -- "*" Servico : vincula >
-    AgendamentoService "1" -- "*" Agendamento : gerencia >
-    ColaboradorService "1" -- "*" Colaborador : gerencia >
-    ServicoService "1" -- "*" Servico : gerencia >
-    AgendamentoService "1" --> AgendamentoRepository : usa >
-    ColaboradorService "1" --> ColaboradorRepository : usa >
-    ServicoService "1" --> ServicoRepository : usa >
+    AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
+    COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "participa"
+    
+    AGENDAMENTO ||--o{ AGENDAMENTO_SERVIÇOS : "inclui"
+    SERVICO ||--o{ AGENDAMENTO_SERVIÇOS : "oferecido"
+    
+    SERVICO ||--o{ SERVIÇOS_POR_COLABORADOR : "associado"
+    COLABORADOR ||--o{ SERVIÇOS_POR_COLABORADOR : "associado"
+    
+    AGENDAMENTO ||--o{ ATENDIMENTO : "gerado"
 
 ```
 
