@@ -29,7 +29,7 @@ erDiagram
         int ColaboradorId FK
     }
 
-    AGENDAMENTO_SERVIÇOS {
+    AGENDAMENTO_SERVIcOS {
         int AgendamentoId FK
         int ServicoId FK
     }
