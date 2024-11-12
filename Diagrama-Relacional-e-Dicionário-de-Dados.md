@@ -10,7 +10,7 @@ erDiagram
         time Hora
         boolean Finalizado
     }
-    
+
     COLABORADOR {
         int id PK
         string Nome
@@ -22,6 +22,14 @@ erDiagram
         string Descricao
         boolean Favorito
         boolean Desabilitado
+    }
+
+    ESTABELECIMENTO {
+        int id PK
+        string Nome
+        string Telefone
+        string Endereco
+        blob Logo
     }
 
     AGENDAMENTO_COLABORADOR {
@@ -42,12 +50,15 @@ erDiagram
 
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
     COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "trabalha em"
-    
+
     AGENDAMENTO ||--o{ AGENDAMENTO_SERVICOS : "inclui"
     SERVICO ||--o{ AGENDAMENTO_SERVICOS : "é parte de"
-    
+
     SERVICO ||--o{ SERVICOS_POR_COLABORADOR : "disponível para"
     COLABORADOR ||--o{ SERVICOS_POR_COLABORADOR : "oferece"
+
+    ESTABELECIMENTO ||--o{ AGENDAMENTO : "realizado em"
+    ESTABELECIMENTO ||--o{ COLABORADOR : "tem"
 ```
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
@@ -97,3 +108,9 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
   - **ServicoId** (int, FK): Identificador do serviço (referencia o id em SERVICO).
   - **ColaboradorId** (int, FK): Identificador do colaborador (referencia o id em COLABORADOR).
   - **Afinidade** (int): Indica a afinidade do colaborador com o serviço (valor que pode ser usado para determinar a preferência de alocação).
+
+## 7. ESTABELECIMENTO
+- **Descrição**: Contém os dados do estabelecimento, que será obrigatório serem cadastrados logo no primeiro acesso.
+- **Atributos**:
+  - **prContém informações do estabelecimento, como `Nome`, `Telefone`, `Endereco`, e `Logo`.
+
