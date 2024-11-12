@@ -74,12 +74,15 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
   - **Data** (date): Data do agendamento.
   - **Hora** (time): Hora do agendamento.
   - **Finalizado** (boolean): Indica se o agendamento foi concluído (1) ou não (0).
+  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
 
 ## 2. COLABORADOR
 - **Descrição**: Representa um colaborador que pode atender os agendamentos.
 - **Atributos**:
   - **id** (int, PK): Identificador único do colaborador.
   - **Nome** (string): Nome do colaborador.
+  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
+
 
 ## 3. SERVICO
 - **Descrição**: Representa os serviços que podem ser agendados.
@@ -112,5 +115,10 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 ## 7. ESTABELECIMENTO
 - **Descrição**: Contém os dados do estabelecimento, que será obrigatório serem cadastrados logo no primeiro acesso.
 - **Atributos**:
-  - **prContém informações do estabelecimento, como `Nome`, `Telefone`, `Endereco`, e `Logo`.
+  - **id** (int, PK): Identificador único do estabelecimento. É a chave primária da tabela e serve para diferenciar cada estabelecimento de forma única no sistema.
+  - **Nome** (string): Nome do estabelecimento, utilizado para identificar o local na interface do usuário e em outras operações.
+  - **Telefone** (string): Número de telefone de contato do estabelecimento, que pode ser usado para comunicação direta com o local.
+  - **Endereco** (string, opcional): Endereço físico do estabelecimento, útil para fornecer a localização exata onde os serviços são realizados.
+  - **Logo** (blob, opcional): Imagem de logo do estabelecimento em formato binário, que pode ser exibida na interface para representação visual da marca do local.
+
 
