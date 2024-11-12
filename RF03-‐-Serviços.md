@@ -6,9 +6,7 @@ Entradas | Os dados para gerenciar um serviço incluem:- Nome do Serviço- Descr
 Origem | - Criação/Atualização/Remoção: O usuário seleciona a opção correspondente no menu de administração.- Vinculação: Durante a criação ou atualização de um serviço, o usuário pode associar colaboradores.- Obtenção: A listagem de serviços pode ser solicitada através do usuários.
 Saída | - Criação/Atualização/Remoção: Mensagem de sucesso ou erro exibida ao usuário via pop-up.- Obtenção: Lista de serviços exibida na interface do usuário.- Vinculação: Confirmação da associação entre serviço e colaborador via pop-up.
 Destino | As mensagens e listagens são exibidas ao usuário em componentes de listagem na interface principal.
-Ação | Criação de Serviço
-1. O usuário, ao acessar a interface de gerenciamento de serviços, seleciona a opção "Novo Serviço".
-2. Isso abre um formulário de entrada para o usuário preencher as informações do novo serviço que deseja adicionar.
+Ação | <pre> - Criação de Serviço:<br> 1. O usuário, ao acessar a interface de gerenciamento de serviços, seleciona a opção "Novo Serviço". <br> 2. Isso abre um formulário de entrada para o usuário preencher as informações do novo serviço que deseja adicionar.</pre>
 
 Preenchimento do Formulário
 1. O formulário de criação de serviço inclui os campos obrigatórios "Nome" e "Descrição".
