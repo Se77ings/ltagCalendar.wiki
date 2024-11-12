@@ -34,7 +34,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF03 - Serviços](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Serviços)
+## [RF03 - Serviços](https://github.com/Se77ings/ltagCalendar/wiki/RF03-%E2%80%90-Servi%C3%A7os)
 **Descrição:** Permite ao administrador adicionar, alterar ou excluir serviços oferecidos pelo estabelecimento.
 
 - **Pré-condição:** 
@@ -48,7 +48,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF04 - Colaboradores](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Colaboradores)
+## [RF04 - Colaboradores](https://github.com/Se77ings/ltagCalendar/wiki/RF04-%E2%80%90-Colaboradores)
 **Descrição:** Permite ao administrador adicionar, alterar ou excluir colaboradores, bem como vincular colaboradores a serviços.
 
 - **Pré-condição:** 
@@ -63,7 +63,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF05 - Atendimentos](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Atendimentos)
+## [RF05 - Atendimentos](https://github.com/Se77ings/ltagCalendar/wiki/RF05-%E2%80%90-Atendimentos)
 **Descrição:** Permite ao administrador visualizar, alterar ou finalizar atendimentos agendados.
 
 - **Pré-condição:** 
