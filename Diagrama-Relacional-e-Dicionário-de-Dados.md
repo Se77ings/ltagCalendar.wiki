@@ -65,65 +65,101 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 
 # Dicionário de Dados
 
-## Tabelas e Restrições
-
-### 1. AGENDAMENTO
+## 1. AGENDAMENTO
 - **Descrição**: Representa um agendamento feito pelo usuário.
 - **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único do agendamento.
-  - **Nome** (TEXT, NOT NULL): Nome do cliente que fez o agendamento. Deve ter até 100 caracteres.
-  - **Telefone** (TEXT, NOT NULL): Número de telefone de contato do cliente, deve seguir um formato válido.
-  - **Data** (TEXT, NOT NULL): Data do agendamento, deve aceitar apenas datas futuras.
-  - **Hora** (TEXT, NOT NULL): Hora do agendamento, deve aceitar apenas horários futuros.
-  - **Finalizado** (INTEGER, NOT NULL): Indica se o agendamento foi concluído (0 ou 1), com valor padrão `0`.
+  - **id** (int, PK): Identificador único do agendamento.
+  - **Nome** (string): Nome do cliente que fez o agendamento.
+  - **Telefone** (string): Telefone de contato do cliente.
+  - **Data** (date): Data do agendamento.
+  - **Hora** (time): Hora do agendamento.
+  - **Finalizado** (boolean): Indica se o agendamento foi concluído (1) ou não (0).
+  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
 
-### 2. AGENDAMENTO_COLABORADOR
-- **Descrição**: Relação entre agendamentos e colaboradores, indicando qual colaborador atende um agendamento específico.
-- **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único da relação.
-  - **AgendamentoId** (INTEGER, NOT NULL, FK): Referência para o agendamento.
-  - **ColaboradorId** (INTEGER, NOT NULL, FK): Referência para o colaborador.
-
-### 3. AGENDAMENTO_SERVICOS
-- **Descrição**: Relação entre agendamentos e serviços, indicando quais serviços estão incluídos em um agendamento.
-- **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único da relação.
-  - **AgendamentoId** (INTEGER, FK): Referência para o agendamento.
-  - **ServicoId** (INTEGER, FK): Referência para o serviço.
-
-### 4. SERVICO
-- **Descrição**: Representa os serviços que podem ser agendados.
-- **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único do serviço.
-  - **Nome** (TEXT, NOT NULL): Nome do serviço, deve ser único para evitar duplicidade.
-  - **Descricao** (TEXT, NOT NULL): Descrição do serviço.
-  - **Desabilitado** (INTEGER, NOT NULL): Indica se o serviço está desabilitado (0 ou 1), com valor padrão `0`.
-  - **Favorito** (INTEGER, NOT NULL): Indica se o serviço é favorito (0 ou 1), com valor padrão `0`.
-
-### 5. COLABORADOR
+## 2. COLABORADOR
 - **Descrição**: Representa um colaborador que pode atender os agendamentos.
 - **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único do colaborador.
-  - **Nome** (TEXT, NOT NULL): Nome do colaborador, deve ter até 100 caracteres.
+  - **id** (int, PK): Identificador único do colaborador.
+  - **Nome** (string): Nome do colaborador.
+  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
+
+
+## 3. SERVICO
+- **Descrição**: Representa os serviços que podem ser agendados.
+- **Atributos**:
+  - **id** (int, PK): Identificador único do serviço.
+  - **Nome** (string): Nome do serviço.
+  - **Descricao** (string): Descrição detalhada do serviço.
+  - **Favorito** (boolean): Indica se o serviço é marcado como favorito (1) ou não (0).
+  - **Desabilitado** (boolean): Indica se o serviço está desabilitado (1) ou ativo (0).
+
+## 4. AGENDAMENTO_COLABORADOR
+- **Descrição**: Relação entre agendamentos e colaboradores, indicando qual colaborador atende um agendamento específico.
+- **Atributos**:
+  - **AgendamentoId** (int, FK): Identificador do agendamento (referencia o id em AGENDAMENTO).
+  - **ColaboradorId** (int, FK): Identificador do colaborador (referencia o id em COLABORADOR).
+
+## 5. AGENDAMENTO_SERVIÇOS
+- **Descrição**: Relação entre agendamentos e serviços, indicando quais serviços estão incluídos em um agendamento.
+- **Atributos**:
+  - **AgendamentoId** (int, FK): Identificador do agendamento (referencia o id em AGENDAMENTO).
+  - **ServicoId** (int, FK): Identificador do serviço (referencia o id em SERVICO).
+
+## 6. SERVIÇOS_POR_COLABORADOR
+- **Descrição**: Relação entre serviços e colaboradores, indicando quais serviços cada colaborador pode oferecer e sua afinidade.
+- **Atributos**:
+  - **ServicoId** (int, FK): Identificador do serviço (referencia o id em SERVICO).
+  - **ColaboradorId** (int, FK): Identificador do colaborador (referencia o id em COLABORADOR).
+  - **Afinidade** (int): Indica a afinidade do colaborador com o serviço (valor que pode ser usado para determinar a preferência de alocação).
+
+## 7. ESTABELECIMENTO
+- **Descrição**: Contém os dados do estabelecimento, que será obrigatório serem cadastrados logo no primeiro acesso.
+- **Atributos**:
+  - **id** (int, PK): Identificador único do estabelecimento. É a chave primária da tabela e serve para diferenciar cada estabelecimento de forma única no sistema.
+  - **Nome** (string): Nome do estabelecimento, utilizado para identificar o local na interface do usuário e em outras operações.
+  - **Telefone** (string): Número de telefone de contato do estabelecimento, que pode ser usado para comunicação direta com o local.
+  - **Endereco** (string, opcional): Endereço físico do estabelecimento, útil para fornecer a localização exata onde os serviços são realizados.
+  - **Logo** (blob, opcional): Imagem de logo do estabelecimento em formato binário, que pode ser exibida na interface para representação visual da marca do local.
+
+# Restrições
+
+### 1. AGENDAMENTO
+- **Nome**: Deve ter um limite de caracteres, por exemplo, até 100 caracteres, e não deve permitir valores nulos.
+- **Telefone**: Deve seguir um formato válido para números de telefone, com validação de formato específico (ex.: "(XX) XXXXX-XXXX").
+- **Data e Hora**: Devem ser restritas para aceitar apenas datas e horários futuros ao momento de criação do agendamento. O par Data/Hora deve ser único para cada agendamento, para evitar duplicidade.
+- **Finalizado**: Valor padrão `0` (não finalizado) e aceitar apenas `1` ou `0` (1 ou 0, conforme o sistema de banco de dados).
+- **Relação com ESTABELECIMENTO**: Agendamento só pode ser realizado se houver um estabelecimento cadastrado.
+
+### 2. COLABORADOR
+- **Nome**: Deve ter limite de caracteres, como 100 caracteres, e não deve permitir valores nulos.
+- **Relação com ESTABELECIMENTO**: O colaborador só pode ser cadastrado se houver um estabelecimento vinculado. Cada colaborador deve estar atrelado a um único estabelecimento.
+
+### 3. SERVICO
+- **Nome**: Deve ser único para evitar duplicidade de serviços e ter um limite, por exemplo, de 100 caracteres.
+- **Descricao**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+- **Favorito**: Valor padrão `0`, aceitando apenas `1` ou `0`.
+- **Desabilitado**: Valor padrão `false`, aceitando apenas `true` ou `false`. Um serviço desabilitado não deve ser exibido para agendamentos.
+
+### 4. AGENDAMENTO_COLABORADOR
+- **AgendamentoId** e **ColaboradorId**: Chave composta única para garantir que um colaborador não possa ser associado ao mesmo agendamento mais de uma vez.
+- **FK AgendamentoId**: Deve referenciar um agendamento existente e não permitir exclusão se houver registros dependentes nesta tabela.
+- **FK ColaboradorId**: Deve referenciar um colaborador existente e não permitir exclusão se houver registros dependentes nesta tabela.
+
+### 5. AGENDAMENTO_SERVICOS
+- **AgendamentoId** e **ServicoId**: Chave composta única para evitar que um mesmo serviço seja associado ao mesmo agendamento mais de uma vez.
+- **FK AgendamentoId**: Deve referenciar um agendamento existente e não permitir exclusão se houver registros dependentes nesta tabela.
+- **FK ServicoId**: Deve referenciar um serviço existente e não permitir exclusão se houver registros dependentes nesta tabela.
 
 ### 6. SERVICOS_POR_COLABORADOR
-- **Descrição**: Relação entre serviços e colaboradores, indicando quais serviços cada colaborador pode oferecer.
-- **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único da relação.
-  - **ServicoId** (INTEGER, FK, UNIQUE): Referência para o serviço, deve ser único com o ColaboradorId.
-  - **ColaboradorId** (INTEGER, FK, UNIQUE): Referência para o colaborador.
-  - **Afinidade** (INTEGER, NOT NULL): Indica afinidade do colaborador com o serviço, valor restrito a `0` ou `1`.
+- **ServicoId** e **ColaboradorId**: Chave composta única para garantir que um colaborador não possa ser associado ao mesmo serviço mais de uma vez.
+- **Afinidade**: Deve ter valores numéricos positivos e limitar entre 0 a 1, por exemplo, para indicar um percentual ou uma escala de afinidade.
+- **FK ServicoId**: Deve referenciar um serviço existente, e o serviço precisa estar habilitado para ser associado ao colaborador.
+- **FK ColaboradorId**: Deve referenciar um colaborador existente.
 
 ### 7. ESTABELECIMENTO
-- **Descrição**: Contém os dados do estabelecimento.
-- **Atributos**:
-  - **id** (INTEGER, PK, AUTOINCREMENT): Identificador único do estabelecimento.
-  - **Nome** (TEXT, NOT NULL): Nome do estabelecimento, deve ser único.
-  - **Telefone** (TEXT, NOT NULL): Número de telefone do estabelecimento.
-  - **Endereco** (TEXT, opcional): Endereço físico do estabelecimento.
-  - **Logo** (BLOB, opcional): Logo do estabelecimento, em formato binário.
+- **Nome**: Deve ser único para evitar duplicidade de estabelecimentos, e ter um limite de caracteres, por exemplo, 100 caracteres.
+- **Telefone**: Deve seguir um formato válido para números de telefone e não deve permitir valores nulos.
+- **Endereco**: Opcional, mas limitado a um máximo de 255 caracteres.
+- **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
 
-### Observações
-- **Chaves Estrangeiras**: Cada chave estrangeira (`FK`) refere-se à integridade referencial com a tabela pai e impede exclusão se houver dependência.
-- **Restrições de Unicidade e Integridade**: `UNIQUE` nos relacionamentos assegura que não haja duplicidade de associações onde não é desejado.
-- **Tipos de Dados**: Utilização de tipos coerentes com a implementação, como `TEXT` para strings e `INTEGER` para booleanos (0 ou 1).
+Essas restrições asseguram a integridade dos dados e previnem erros comuns na manipulação e operação das entidades do sistema.
