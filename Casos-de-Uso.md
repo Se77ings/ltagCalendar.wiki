@@ -1,6 +1,5 @@
 
-
-![CASOS DE USO](https://github.com/user-attachments/assets/cec11d7c-8438-4a2f-ad01-d2d94e4e216a)
+![CASOS DE USO](https://github.com/user-attachments/assets/660073e2-cb1b-4177-b0a7-7684515f8127)
 
 O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso à todas as funções descritas abaixo:
 
