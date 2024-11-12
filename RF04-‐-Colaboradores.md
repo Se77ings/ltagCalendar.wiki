@@ -16,13 +16,13 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant Admin
+    participant User
     participant Sistema
     participant Colaborador
     participant ColaboradorRepository
     participant ServicosPorColaborador
 
-    Admin->>Sistema: Solicita criar Colaborador(nome)
+    User->>Sistema: Solicita criar Colaborador(nome)
     Sistema->>Colaborador: validarColaborador()
     Colaborador-->>Sistema: Dados Validados
     Sistema->>Colaborador: CriarColaborador()
