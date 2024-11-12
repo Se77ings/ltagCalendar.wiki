@@ -17,6 +17,5 @@
 
 
 - [Diagrama de classes e respectivo dicionário de dados](https://github.com/Se77ings/ltagCalendar/wiki/Diagrama-de-Classes-e-Dicionário-de-Dados)
-- [Diagrama relacional e respectivo dicionário de dados](https://github.com/Se77ings/ltagCalendar/wiki/Diagrama-relacional-e-dicionário-de-dados)
+- [Diagrama de Classes e Dicionário de Dados](https://github.com/Se77ings/ltagCalendar/wiki/Diagrama-de-Classes-e-Dicion%C3%A1rio-de-Dados)
 - [Descrição dos requisitos não funcionais](https://github.com/Se77ings/ltagCalendar/wiki/Requisitos-não-funcionais)
-- [Diagrama de sequência de todos os requisitos](https://github.com/Se77ings/ltagCalendar/wiki/Diagrama-de-Sequencia).
