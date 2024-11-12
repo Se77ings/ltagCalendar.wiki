@@ -17,13 +17,13 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant Admin
+    participant User
     participant Sistema
     participant Servico
     participant ServicoRepository
     participant ServicosPorColaborador
 
-    Admin->>Sistema: Solicita criar Serviço(nome, descricao, favorito)
+    User->>Sistema: Solicita criar Serviço(nome, descricao, favorito)
     Sistema->>Servico: validarServico()
     Servico-->>Sistema: Dados Validados
     Sistema->>Servico: CriarServico()
