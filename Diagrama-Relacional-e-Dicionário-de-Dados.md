@@ -121,4 +121,46 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
   - **Endereco** (string, opcional): Endereço físico do estabelecimento, útil para fornecer a localização exata onde os serviços são realizados.
   - **Logo** (blob, opcional): Imagem de logo do estabelecimento em formato binário, que pode ser exibida na interface para representação visual da marca do local.
 
+# Restrições
+
+### 1. AGENDAMENTO
+- **Nome**: Deve ter um limite de caracteres, por exemplo, até 100 caracteres, e não deve permitir valores nulos.
+- **Telefone**: Deve seguir um formato válido para números de telefone, com validação de formato específico (ex.: "(XX) XXXXX-XXXX").
+- **Data e Hora**: Devem ser restritas para aceitar apenas datas e horários futuros ao momento de criação do agendamento. O par Data/Hora deve ser único para cada agendamento, para evitar duplicidade.
+- **Finalizado**: Valor padrão `false` (não finalizado) e aceitar apenas `true` ou `false` (1 ou 0, conforme o sistema de banco de dados).
+- **Relação com ESTABELECIMENTO**: Agendamento só pode ser realizado se houver um estabelecimento cadastrado.
+
+### 2. COLABORADOR
+- **Nome**: Deve ter limite de caracteres, como 100 caracteres, e não deve permitir valores nulos.
+- **Relação com ESTABELECIMENTO**: O colaborador só pode ser cadastrado se houver um estabelecimento vinculado. Cada colaborador deve estar atrelado a um único estabelecimento.
+
+### 3. SERVICO
+- **Nome**: Deve ser único para evitar duplicidade de serviços e ter um limite, por exemplo, de 100 caracteres.
+- **Descricao**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+- **Favorito**: Valor padrão `false`, aceitando apenas `true` ou `false`.
+- **Desabilitado**: Valor padrão `false`, aceitando apenas `true` ou `false`. Um serviço desabilitado não deve ser exibido para agendamentos.
+
+### 4. AGENDAMENTO_COLABORADOR
+- **AgendamentoId** e **ColaboradorId**: Chave composta única para garantir que um colaborador não possa ser associado ao mesmo agendamento mais de uma vez.
+- **FK AgendamentoId**: Deve referenciar um agendamento existente e não permitir exclusão se houver registros dependentes nesta tabela.
+- **FK ColaboradorId**: Deve referenciar um colaborador existente e não permitir exclusão se houver registros dependentes nesta tabela.
+
+### 5. AGENDAMENTO_SERVICOS
+- **AgendamentoId** e **ServicoId**: Chave composta única para evitar que um mesmo serviço seja associado ao mesmo agendamento mais de uma vez.
+- **FK AgendamentoId**: Deve referenciar um agendamento existente e não permitir exclusão se houver registros dependentes nesta tabela.
+- **FK ServicoId**: Deve referenciar um serviço existente e não permitir exclusão se houver registros dependentes nesta tabela.
+
+### 6. SERVICOS_POR_COLABORADOR
+- **ServicoId** e **ColaboradorId**: Chave composta única para garantir que um colaborador não possa ser associado ao mesmo serviço mais de uma vez.
+- **Afinidade**: Deve ter valores numéricos positivos e limitar entre 0 a 100, por exemplo, para indicar um percentual ou uma escala de afinidade.
+- **FK ServicoId**: Deve referenciar um serviço existente, e o serviço precisa estar habilitado para ser associado ao colaborador.
+- **FK ColaboradorId**: Deve referenciar um colaborador existente.
+
+### 7. ESTABELECIMENTO
+- **Nome**: Deve ser único para evitar duplicidade de estabelecimentos, e ter um limite de caracteres, por exemplo, 100 caracteres.
+- **Telefone**: Deve seguir um formato válido para números de telefone e não deve permitir valores nulos.
+- **Endereco**: Opcional, mas limitado a um máximo de 255 caracteres.
+- **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
+
+Essas restrições asseguram a integridade dos dados e previnem erros comuns na manipulação e operação das entidades do sistema.
 
