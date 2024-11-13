@@ -14,7 +14,6 @@ Efeitos colaterais | - Nenhum.
 ### Diagrama de sequência
 
 ```mermaid
-sequenceDiagram
     sequenceDiagram
     participant User
     participant Sistema
