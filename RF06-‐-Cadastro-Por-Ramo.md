@@ -10,6 +10,7 @@ Destino | As mensagens são exibidas ao usuário via console.
 Ação | Interface: O usuário acessa a interface da pagina inicial, e no primeiro login ele vai definir o ramo de atividade e seleciona "Cadastrar Serviços", depois ele acrescentar mais ou remover os seus serviços. 2. Um formulário é aberto para preenchimento das informações do novo estabelecimento se caso for em configurações. 3. O sistema valida os dados.
 Pré-condição | O sistema deve estar em execução, o usuário deve estar logado, e o ramo de atividade deve existir na lista ramosDeAtividade.
 Pós-condição | - Criação: Novos serviços são adicionados ao banco de dados associados ao ramo de atividade selecionado.
+
 ### Diagrama de sequência
 
 ```mermaid
