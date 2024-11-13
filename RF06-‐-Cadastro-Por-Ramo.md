@@ -3,7 +3,6 @@ RF05 | Atendimentos
 Função | Gerenciar os ramos de atividade e seus respectivos serviços oferecidos no sistema.
 Descrição | O sistema permite a criação de serviços vinculados a diferentes ramos de atividade, facilitando o gerenciamento desses serviços pelos usuários.
 Entradas | ID do Ramo de Atividade, Nome do Serviço, Descrição do Serviço, Estado de Desabilitado, Estado de Favorito.
-
 Origem | Criação de Serviços por Ramo: O usuário seleciona o ramo de atividade e cadastra os serviços associados.
 Saída | Criação de Serviços: Mensagem de sucesso ou erro exibida ao usuário via console.
 Destino | As mensagens são exibidas ao usuário via console.
