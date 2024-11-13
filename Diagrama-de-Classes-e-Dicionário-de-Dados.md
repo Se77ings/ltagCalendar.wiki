@@ -186,6 +186,9 @@ classDiagram
 - **ExisteAtendimentoComServico(servicoId)**: Método para verificar se existe atendimento relacionado a um serviço.
 - **ExisteServicoComColaborador(servicoId)**: Método para verificar se um serviço está vinculado a um colaborador.
 
+## 10. RamoService
+- **cadastrarServicosPorRamo(ramoId)**: Método para cadastrar um novo serviço com opções pré selecionadas.
+
 ## Relacionamentos
 - **Agendamento contém Servicos**: Um agendamento pode ter vários serviços.
 - **Agendamento vincula Colaboradores**: Um agendamento pode estar associado a vários colaboradores.
