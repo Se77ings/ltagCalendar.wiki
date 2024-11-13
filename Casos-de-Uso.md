@@ -74,3 +74,28 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
   - O usuário visualiza os atendimentos agendados.
   - Em caso de alteração, o atendimento é atualizado com as novas informações.
   - Em caso de finalização, o atendimento é marcado como concluído e não pode mais ser alterado ou cancelado.
+
+## [RF06 - Cadastro Estabelecimentos](https://github.com/Se77ings/ltagCalendar/wiki/RF06-%E2%80%90-Cadastro-Estabelecimentos)
+**Descrição:**O usuário cadastra novos serviços para um ramo de atividade específico.
+
+- **Pré-condição:** 
+  - O sistema deve estar em execução.
+  - O usuário deve estar autenticado no sistema.
+  - O ramo de atividade deve estar previamente cadastrado no sistema.
+
+- **Pós-condição:** 
+
+  - Novos serviços são registrados e armazenados no sistema associados ao ramo de atividade selecionado.
+  - O usuário recebe uma mensagem de confirmação dos serviços cadastrados com sucesso.
+
+## [RF07 - Cadastro Por Ramo](https://github.com/Se77ings/ltagCalendar/wiki/RF07-%E2%80%90-Cadastro-Por-Ramo)
+**Descrição:**O usuário cadastra um novo estabelecimento no sistema.
+
+- **Pré-condição:** 
+  - O sistema deve estar em execução.
+  - O usuário deve estar autenticado no sistema.
+  - O nome e o telefone do estabelecimento devem ser fornecidos.
+
+- **Pós-condição:** 
+  - O novo estabelecimento é registrado e armazenado no sistema.
+  - O usuário recebe uma mensagem de confirmação do estabelecimento criado com sucesso.
