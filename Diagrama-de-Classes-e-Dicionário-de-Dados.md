@@ -92,6 +92,9 @@ classDiagram
     }
 
    class RamoService{
+        +id: int
+        +nome: string
+        +serviços: serviço[]
         +cadastrarServicosPorRamo(ramoId)
     }
 
@@ -193,6 +196,9 @@ classDiagram
 
 ## 10. RamoService
 - **cadastrarServicosPorRamo(ramoId)**: Método para cadastrar um novo serviço com opções pré selecionadas.
+- **id**: `int` - Identificador único do ramo.
+- **nome**: `string` - Nome do ramo.
+- **serviço**: `[]` - Todos os serviços que podem ser cadastrados em relação ao ramo selecionado.
 
 ## Relacionamentos
 - **Agendamento contém Servicos**: Um agendamento pode ter vários serviços.
