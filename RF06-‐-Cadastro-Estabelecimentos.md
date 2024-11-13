@@ -1,4 +1,4 @@
-RF05 | Atendimentos
+RF06 | Cadastro Estabelecimentos
 -- | --
 Função | Gerenciar os estabelecimentos cadastrados no sistema..
 Descrição | O sistema permite a criação, atualização, remoção e obtenção de estabelecimentos que podem ser gerenciados pelos usuários.
