@@ -91,6 +91,10 @@ classDiagram
         +existeServicoComColaborador(servicoId): bool
     }
 
+   class RamoService{
+        +cadastrarServicosPorRamo(ramoId)
+    }
+
     Agendamento "1" -- "*" Servico : contém >
     Agendamento "1" -- "*" Colaborador : vincula >
     Colaborador "*" -- "*" Servico : vincula >
