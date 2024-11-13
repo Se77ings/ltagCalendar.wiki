@@ -72,15 +72,12 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
   - **Data** (date): Data do agendamento.
   - **Hora** (time): Hora do agendamento.
   - **Finalizado** (boolean): Indica se o agendamento foi concluído (1) ou não (0).
-  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
 
 ## 2. COLABORADOR
 - **Descrição**: Representa um colaborador que pode atender os agendamentos.
 - **Atributos**:
   - **id** (int, PK): Identificador único do colaborador.
   - **Nome** (string): Nome do colaborador.
-  - **Relação com o Estabelecimento**: Não tem um identificador como chave estrangeira pois só temos 1 estabelecimento, porém existe uma relação.
-
 
 ## 3. SERVICO
 - **Descrição**: Representa os serviços que podem ser agendados.
