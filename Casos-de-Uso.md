@@ -76,7 +76,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
   - Em caso de finalização, o atendimento é marcado como concluído e não pode mais ser alterado ou cancelado.
 
 ## [RF06 - Cadastro Estabelecimentos](https://github.com/Se77ings/ltagCalendar/wiki/RF06-%E2%80%90-Cadastro-Estabelecimentos)
-**Descrição:**O usuário cadastra novos serviços para um ramo de atividade específico.
+**Descrição:** O usuário cadastra novos serviços para um ramo de atividade específico.
 
 - **Pré-condição:** 
   - O sistema deve estar em execução.
@@ -89,7 +89,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
   - O usuário recebe uma mensagem de confirmação dos serviços cadastrados com sucesso.
 
 ## [RF07 - Cadastro Por Ramo](https://github.com/Se77ings/ltagCalendar/wiki/RF07-%E2%80%90-Cadastro-Por-Ramo)
-**Descrição:**O usuário cadastra um novo estabelecimento no sistema.
+**Descrição:** O usuário cadastra um novo estabelecimento no sistema.
 
 - **Pré-condição:** 
   - O sistema deve estar em execução.
