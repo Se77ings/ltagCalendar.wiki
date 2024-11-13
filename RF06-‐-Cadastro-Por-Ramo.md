@@ -1,4 +1,4 @@
-RF05 | Atendimentos
+RF06 | Cadastro Por Ramo
 -- | --
 Função | Gerenciar os ramos de atividade e seus respectivos serviços oferecidos no sistema.
 Descrição | O sistema permite a criação de serviços vinculados a diferentes ramos de atividade, facilitando o gerenciamento desses serviços pelos usuários.
