@@ -57,8 +57,6 @@ erDiagram
     SERVICO ||--o{ SERVICOS_POR_COLABORADOR : "disponível para"
     COLABORADOR ||--o{ SERVICOS_POR_COLABORADOR : "oferece"
 
-    ESTABELECIMENTO ||--o{ AGENDAMENTO : "realizado em"
-    ESTABELECIMENTO ||--o{ COLABORADOR : "tem"
 ```
 
 O dicionário de dados a seguir detalha cada entidade presente no banco de dados, seus atributos, tipos e descrições.
