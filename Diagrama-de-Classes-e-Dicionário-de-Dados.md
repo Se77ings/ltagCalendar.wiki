@@ -100,6 +100,7 @@ classDiagram
     AgendamentoService "1" --> AgendamentoRepository : usa >
     ColaboradorService "1" --> ColaboradorRepository : usa >
     ServicoService "1" --> ServicoRepository : usa >
+    ServicoRepository "1" --> RamoService: usa >
 
 ```
 # Dicionário de Dados
