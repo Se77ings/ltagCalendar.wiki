@@ -2,7 +2,7 @@
 
 - Framework: React Native (para aplicações móveis) ou React.js (para aplicações web) e Expo
 - Linguagem: JavaScript
-- Bibliotecas: IonIcon,Formik,yup, react-native-sectioned-multi-select e react-native-floating-label-input
+- Bibliotecas: IonIcon,Formik,yup, react-native-sectioned-multi-select, react-native-floating-label-input, expo-file-system, expo-document-picker, expo-sharing,expo-local-authentication, react-native-root-toast.
 
 ## Backend:
 
