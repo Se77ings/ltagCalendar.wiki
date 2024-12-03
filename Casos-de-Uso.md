@@ -1,5 +1,5 @@
 
-![LTAG CASOS DE USO](https://github.com/user-attachments/assets/4aac0887-e957-4169-8378-d64d8b0f0661)
+![MEU CASO DE USO](https://github.com/user-attachments/assets/a1560e82-cbd5-4c07-a76b-d43481207bca)
 
 O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso à todas as funções descritas abaixo:
 
@@ -102,7 +102,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF08 - Primeira Utilização](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+## [RF08 - Primeira Utilização](https://github.com/Se77ings/ltagCalendar/wiki/RF08-%E2%80%90-Primeira-Utiliza%C3%A7%C3%A3o)
 **Descrição:** O aplicativo deve verificar se é a primeira inicialização no dispositivo e realizar a configuração inicial obrigatória.
 
 - **Pré-condição:** 
@@ -130,7 +130,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF09 - Trocar de Tema](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+## [RF09 - Trocar Tema](https://github.com/Se77ings/ltagCalendar/wiki/RF09-%E2%80%90-Trocar-Tema)
 **Descrição:** Permitir que o usuário escolha o tema visual do aplicativo entre as opções disponíveis.
 
 - **Pré-condição:** 
@@ -147,7 +147,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 --
 
-## [RF10 - Compartilhamento de Mensagem](https://github.com/Se77ings/ltagCalendar/wiki/RF01-‐-Agendamentos) 
+## [RF10 - Compartilhamento de Mensagem](https://github.com/Se77ings/ltagCalendar/wiki/RF10-%E2%80%90-Compartilhamento-de-Mensagem) 
 **Descrição:** Permitir que o usuário copie ou compartilhe um texto com os dados de um atendimento.
 
 - **Pré-condição:** 
@@ -161,7 +161,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF11 - Listar Clientes](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+## [RF11 - Listar Clientes](https://github.com/Se77ings/ltagCalendar/wiki/RF11-%E2%80%90-Listar-Clientes)
 **Descrição:** Criar uma tela para listar todos os clientes atendidos, com opções de filtragem.
 
 - **Pré-condição:** 
@@ -174,7 +174,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF12 - Realizar Backup](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+## [RF12 - Realizar Backup](https://github.com/Se77ings/ltagCalendar/wiki/RF12-%E2%80%90-Realizar-Backup)
 **Descrição:** Permitir que o usuário faça um backup completo do aplicativo e restaure os dados a partir de um arquivo de backup.
 
 - **Pré-condição:** 
@@ -188,7 +188,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 
 ---
 
-## [RF13 - Executar Reinicialização](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+## [RF13 - Executar Reinicialização](https://github.com/Se77ings/ltagCalendar/wiki/RF13-%E2%80%90-Executar-Reinicializa%C3%A7%C3%A3o)
 **Descrição:** Permitir que o usuário reinicie o aplicativo para as configurações iniciais, removendo todos os dados e personalizações.
 
 - **Pré-condição:** 
