@@ -2,7 +2,7 @@ RF05| Primeira Utilização
 -- | --
 Função | Garantir que o sistema execute um processo de configuração inicial ao ser utilizado pela primeira vez.
 Descrição | O sistema executa um processo de configuração ao ser iniciado pela primeira vez, incluindo a definição de preferências iniciais, a configuração de opções do usuário e a integração com sistemas necessários.
-Entradas | - Dados de configuração inicial (preferências de usuário, idioma, etc.)<br>- Dados do sistema (configuração de integrações e opções)
+Entradas | - Nome do Estabelecimento (obrigatório) <br> - Telefone (obrigatório) <br> - Endereço (opcional) <br> - Logo (opcional) <br> - Ramo de Atividade e Serviços (opcional). 
 Origem | O processo é acionado automaticamente ao detectar a primeira utilização do sistema ou após a reinstalação, com isso o usuário preenche um formulário na interface de cadastro do estabelecimento e envia os dados através do botão "Cadastrar".
 Saída | - Mensagem de sucesso ou erro após o envio do formulário, além da atualização das informações do estabelecimento no sistema.
 Destino | O processo de configuração é concluído e o usuário pode começar a utilizar o sistema com suas preferências personalizadas.
