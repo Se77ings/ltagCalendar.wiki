@@ -48,6 +48,8 @@ erDiagram
         int ServicoId FK
     }
 
+    Armaenamos o nosso Tema utilizando uma biblioteca chamada de Theme Provider
+
     SERVICOS_POR_COLABORADOR {
         int ServicoId FK
         int ColaboradorId FK
