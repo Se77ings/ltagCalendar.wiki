@@ -98,6 +98,54 @@ classDiagram
         +cadastrarServicosPorRamo(ramoId)
     }
 
+    class MensagemRepository {
+        +CriarMensagem(mensagem: String): Promise
+        +EditarMensagem(mensagem: String): Promise
+        +ObterMensagem(): Promise~String|null~
+        +ExcluirMensagem(): Promise
+        +GarantirMensagemPadrao(): Promise
+    }
+
+    class MensagemService {
+        +adicionarMensagem(mensagem: String): Promise~Response~
+        +AtualizarMensagemAsync(mensagem: String): Promise~Response~
+        +ObterMensagemAsync(): Promise~Response~
+        +ObterMensagemFormatadaAsync(atendimento: Atendimento): Promise~Response~
+        +ExcluirMensagemAsync(): Promise~Response~
+        +GarantirMensagemPadraoAsync(): Promise~Response~
+    }
+
+    class EstabelecimentoRepository {
+        +CriarEstabelecimento(estabelecimento: Estabelecimento): Promise
+        +ObterEstabelecimento(): Promise~Estabelecimento~
+        +AtualizarEstabelecimento(estabelecimento: Estabelecimento): Promise
+    }
+
+    class EstabelecimentoService {
+        +adicionarEstabelecimentoAsync(estabelecimento: Estabelecimento): Promise~Response~
+        +ObterEstabelecimentoAsync(): Promise~Response~
+        +AtualizarEstabelecimentoAsync(estabelecimento: Estabelecimento): Promise~Response~
+        -validarEstabelecimento(estabelecimento: Estabelecimento): void
+    }
+
+
+    class Estabelecimento {
+        +id: Integer
+        +nome: String
+        +telefone: String
+        +endereco: String
+        +logo: String
+    }
+
+    class Atendimento {
+        +id: Integer
+        +Nome: String
+        +Servico: String
+        +Data: String
+        +Hora: String
+    }
+
+
     Agendamento "1" -- "*" Servico : contém >
     Agendamento "1" -- "*" Colaborador : vincula >
     Colaborador "*" -- "*" Servico : vincula >
