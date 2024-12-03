@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
     class Agendamento {
         +id: int
@@ -199,3 +200,4 @@ classDiagram
     Estabelecimento "1" --> CadastroInicial : inicializa >
     GerenciarMensagem "1" --> MensagemRepository : utiliza >
     ListaClientes "1" --> Filtros : aplica >
+```
