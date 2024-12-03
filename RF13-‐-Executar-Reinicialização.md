@@ -10,3 +10,35 @@ Ação | <pre> Iniciar Reinicialização:<br> - O administrador seleciona a opç
 Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar a reinicialização.<br>- Mudanças críticas devem estar prontas para serem aplicadas.
 Pós-condição | - Sistema reiniciado com as alterações ou correções aplicadas.
 Efeitos colaterais | - Durante a reinicialização, os serviços ficam temporariamente indisponíveis.
+
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant App
+    participant FileSystem
+    participant SQLite
+
+    Usuário->>App: Inicia importação (importDb)
+    App->>DocumentPicker: Seleciona arquivo (getDocumentAsync)
+    DocumentPicker-->>App: Retorna URI do arquivo
+    alt Banco de dados existe
+        App->>Usuário: Exibe alerta de substituição
+        Usuário-->>App: Confirma substituição
+        App->>SQLite: Fecha conexão com banco
+        App->>FileSystem: Remove banco atual
+        FileSystem-->>App: Banco removido com sucesso
+        App->>FileSystem: Substitui banco pelo novo (copyAsync)
+        FileSystem-->>App: Substituição bem-sucedida
+        App->>SQLite: Reabre banco de dados
+        SQLite-->>App: Conexão reaberta com sucesso
+        App->>Usuário: Mensagem de sucesso
+    else Novo banco
+        App->>SQLite: Fecha conexão com banco
+        App->>FileSystem: Substitui banco pelo novo (copyAsync)
+        FileSystem-->>App: Substituição bem-sucedida
+        App->>SQLite: Reabre banco de dados
+        SQLite-->>App: Conexão reaberta com sucesso
+        App->>Usuário: Mensagem de sucesso
+    end
+    App->>Usuário: Mensagem de erro em falhas
+```
