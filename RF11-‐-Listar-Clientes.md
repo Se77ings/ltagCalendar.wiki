@@ -10,3 +10,33 @@ Ação | <pre> Inicialização e Renderização:<br> - Ao acessar a tela, o sist
 Pré-condição | - O sistema deve estar em execução.<br> - O usuário deve ter acesso à tela de clientes.<br> - O banco de dados ou lista de clientes deve estar disponível.
 Pós-condição | - A lista de clientes é exibida na interface com as informações de nome e telefone.<br> - A mensagem "Nenhum cliente encontrado" é exibida caso não haja clientes.<br> - Detalhes do cliente são exibidos ao clicar em um item da lista.
 Efeitos colaterais | - Nenhum.
+
+```mermaid
+sequenceDiagram
+    participant User as Usuário
+    participant ListaClientes as Componente ListaClientes
+    participant Filtros as Componente Filtros
+    participant AgendamentoService as Serviço de Agendamento
+    participant DatePicker as DateTimePicker
+
+    User->>ListaClientes: Acessa a página de lista de clientes
+    activate ListaClientes
+    ListaClientes->>Filtros: Exibe opções de filtro
+    User->>Filtros: Seleciona filtro (ex: "personalizado")
+    Filtros-->>ListaClientes: Retorna filtro selecionado
+    ListaClientes->>DatePicker: Solicita intervalo de datas (se personalizado)
+    User->>DatePicker: Seleciona Data Início e Data Fim
+    DatePicker-->>ListaClientes: Retorna intervalo de datas
+
+    ListaClientes->>AgendamentoService: Chama filtrarClientes(filtro, dataInicio, dataFim)
+    activate AgendamentoService
+    AgendamentoService-->>ListaClientes: Retorna lista de clientes filtrados
+    deactivate AgendamentoService
+
+    ListaClientes-->>User: Exibe lista de clientes
+    deactivate ListaClientes
+
+    alt Nenhum cliente encontrado
+        ListaClientes-->>User: Exibe mensagem "Nenhum cliente encontrado."
+    end
+```
