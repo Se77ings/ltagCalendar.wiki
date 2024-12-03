@@ -163,4 +163,8 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 - **Endereco**: Opcional, mas limitado a um máximo de 255 caracteres.
 - **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
 
+### 7. MENSAGEM AGENDAMENTO
+- **Id**: Chave composta única para garantir que a minha mensagem seja encontrada.
+- **Mensagem**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+
 Essas restrições asseguram a integridade dos dados e previnem erros comuns na manipulação e operação das entidades do sistema.
