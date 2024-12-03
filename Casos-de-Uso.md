@@ -145,7 +145,7 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
   - Tema claro (light).
   - Tema escuro (dark).
 
---
+---
 
 ## [RF10 - Compartilhamento de Mensagem](https://github.com/Se77ings/ltagCalendar/wiki/RF10-%E2%80%90-Compartilhamento-de-Mensagem) 
 **Descrição:** Permitir que o usuário copie ou compartilhe um texto com os dados de um atendimento.
