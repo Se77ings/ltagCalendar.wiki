@@ -10,3 +10,42 @@ Ação | <pre> Criação de Mensagem:<br> - O usuário seleciona "Nova Mensagem"
 Pré-condição | - O sistema deve estar em execução.- O usuário deve estar logado para acessar a funcionalidade.- A mensagem deve existir para ser compartilhada ou atualizada.
 Pós-condição | - Criação: Nova mensagem adicionada ao banco de dados.- Atualização: Mensagem existente modificada.- Exclusão: Mensagem removida do banco de dados.- Compartilhamento: Mensagem enviada com sucesso pelo canal configurado.
 Efeitos colaterais | - Mensagens podem ser duplicadas caso compartilhadas repetidamente sem revisão.
+
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant ServiçoMensagem
+    participant MensagemRepository
+    participant AgendamentoService
+
+    Usuário ->> ServiçoMensagem: Solicita criação de mensagem
+    ServiçoMensagem ->> ServiçoMensagem: validarMensagem(mensagem)
+    ServiçoMensagem ->> MensagemRepository: CriarMensagem(mensagem)
+    MensagemRepository -->> ServiçoMensagem: Confirmação de criação
+    ServiçoMensagem -->> Usuário: Retorna status de sucesso
+
+    Usuário ->> ServiçoMensagem: Solicita atualização de mensagem
+    ServiçoMensagem ->> ServiçoMensagem: validarMensagem(mensagem)
+    ServiçoMensagem ->> MensagemRepository: EditarMensagem(mensagem)
+    MensagemRepository -->> ServiçoMensagem: Confirmação de atualização
+    ServiçoMensagem -->> Usuário: Retorna status de sucesso
+
+    Usuário ->> ServiçoMensagem: Solicita mensagem formatada
+    ServiçoMensagem ->> MensagemRepository: ObterMensagem()
+    MensagemRepository -->> ServiçoMensagem: Retorna mensagem
+    ServiçoMensagem ->> AgendamentoService: obterServicosPorAgendamentoAsync(atendimento.id)
+    AgendamentoService -->> ServiçoMensagem: Retorna serviços
+    ServiçoMensagem ->> ServiçoMensagem: formatarServicos(serviços)
+    ServiçoMensagem ->> ServiçoMensagem: substituirVariaveis(mensagem, atendimento)
+    ServiçoMensagem -->> Usuário: Retorna mensagem formatada
+
+    Usuário ->> ServiçoMensagem: Solicita exclusão de mensagem
+    ServiçoMensagem ->> MensagemRepository: ExcluirMensagem()
+    MensagemRepository -->> ServiçoMensagem: Confirmação de exclusão
+    ServiçoMensagem -->> Usuário: Retorna status de sucesso
+
+    Usuário ->> ServiçoMensagem: Solicita garantir mensagem padrão
+    ServiçoMensagem ->> MensagemRepository: GarantirMensagemPadrao()
+    MensagemRepository -->> ServiçoMensagem: Confirmação de operação
+    ServiçoMensagem -->> Usuário: Retorna status de sucesso
+```
