@@ -99,3 +99,104 @@ O único Ator a interagir com o sistema é o usuário, o mesmo tem total acesso 
 - **Pós-condição:** 
   - O novo estabelecimento é registrado e armazenado no sistema.
   - O usuário recebe uma mensagem de confirmação do estabelecimento criado com sucesso.
+
+---
+
+## [RF08 - Primeira Utilização](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+**Descrição:** O aplicativo deve verificar se é a primeira inicialização no dispositivo e realizar a configuração inicial obrigatória.
+
+- **Pré-condição:** 
+  - O aplicativo está sendo executado pela primeira vez no dispositivo.
+
+- **Pós-condição:** 
+  - O usuário recebe uma mensagem de boas-vindas e pode visualizar rapidamente as principais funcionalidades do aplicativo, com a opção de pular esta etapa.
+  - Os dados iniciais obrigatórios são cadastrados e armazenados no sistema.
+  - O aplicativo exibe a tela principal com os dados informados.
+
+- **Dados obrigatórios a serem cadastrados na primeira inicialização:** 
+  - Nome do estabelecimento (exibido na tela principal).
+  - Telefone para contato.
+
+- **Dados opcionais:** 
+  - Endereço.
+  - Logotipo (se não informado, será utilizado o logotipo padrão do aplicativo e exibido na tela principal).
+  - Ramo de atividade (ex.: geral, escritório contábil, advocacia, salão de beleza, oficina mecânica).
+
+- **Funcionalidades acessíveis após a configuração inicial:** 
+  - Alterar nome do estabelecimento.
+  - Alterar telefone.
+  - Alterar/remover endereço.
+  - Alterar/remover logotipo.
+
+---
+
+## [RF09 - Trocar de Tema](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+**Descrição:** Permitir que o usuário escolha o tema visual do aplicativo entre as opções disponíveis.
+
+- **Pré-condição:** 
+  - O aplicativo deve possuir temas pré-configurados.
+
+- **Pós-condição:** 
+  - O tema selecionado é aplicado imediatamente em todas as telas do aplicativo.
+  - A configuração do tema é salva e será utilizada nas futuras execuções do aplicativo.
+
+- **Opções de tema disponíveis:** 
+  - Baseado no sistema operacional (utilizado como padrão na primeira inicialização).
+  - Tema claro (light).
+  - Tema escuro (dark).
+
+--
+
+## [RF10 - Compartilhamento de Mensagem](https://github.com/Se77ings/ltagCalendar/wiki/RF01-‐-Agendamentos) 
+**Descrição:** Permitir que o usuário copie ou compartilhe um texto com os dados de um atendimento.
+
+- **Pré-condição:** 
+  - O atendimento deve estar registrado no sistema.
+  - O texto genérico deve ser configurado pelo desenvolvedor.
+  - O cliente pode personalizar o texto genérico sem alterar o código-fonte.
+
+- **Pós-condição:** 
+  - O texto é copiado para a área de transferência ou compartilhado com um aplicativo externo.
+  - O cliente pode salvar e utilizar um texto personalizado para o atendimento.
+
+---
+
+## [RF11 - Listar Clientes](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+**Descrição:** Criar uma tela para listar todos os clientes atendidos, com opções de filtragem.
+
+- **Pré-condição:** 
+  - Os dados dos clientes devem estar cadastrados no sistema.
+
+- **Pós-condição:** 
+  - O usuário pode visualizar uma lista de clientes em ordem alfabética.
+  - O usuário consegue filtrar clientes por nome, mês, ano, ou intervalo de datas.
+  - A lista exibida reflete os critérios de filtragem selecionados.
+
+---
+
+## [RF12 - Realizar Backup](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+**Descrição:** Permitir que o usuário faça um backup completo do aplicativo e restaure os dados a partir de um arquivo de backup.
+
+- **Pré-condição:** 
+  - O usuário deve estar autenticado no sistema.
+  - O aplicativo deve ter permissão para salvar arquivos no dispositivo.
+
+- **Pós-condição:** 
+  - Um arquivo de backup é gerado contendo todos os dados do sistema (dados, configurações e logotipo).
+  - O sistema é restaurado para o estado contido no arquivo de backup selecionado.
+  - Em caso de restauração, os dados existentes no sistema são substituídos.
+
+---
+
+## [RF13 - Executar Reinicialização](https://github.com/Se77ings/ltagCalendar/wiki/RF02-‐-Calendário)
+**Descrição:** Permitir que o usuário reinicie o aplicativo para as configurações iniciais, removendo todos os dados e personalizações.
+
+- **Pré-condição:** 
+  - O usuário deve estar autenticado no sistema.
+  -Uma mensagem de confirmação deve ser exibida para informar que todos os dados serão perdidos.
+
+- **Pós-condição:** 
+  - Todos os dados do sistema são removidos, incluindo atendimentos, configurações, logotipo e tema.
+  - O aplicativo volta para o estado inicial de instalação.
+
+---
