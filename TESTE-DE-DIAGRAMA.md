@@ -1,4 +1,3 @@
-```mermaid
 classDiagram
     class Agendamento {
         +id: int
@@ -98,10 +97,95 @@ classDiagram
         +cadastrarServicosPorRamo(ramoId)
     }
 
-    %% Relações entre as classes
+    class MensagemRepository {
+        +CriarMensagem(mensagem: String): Promise
+        +EditarMensagem(mensagem: String): Promise
+        +ObterMensagem(): Promise~String|null~
+        +ExcluirMensagem(): Promise
+        +GarantirMensagemPadrao(): Promise
+    }
+
+    class MensagemService {
+        +adicionarMensagem(mensagem: String): Promise~Response~
+        +AtualizarMensagemAsync(mensagem: String): Promise~Response~
+        +ObterMensagemAsync(): Promise~Response~
+        +ObterMensagemFormatadaAsync(atendimento: Atendimento): Promise~Response~
+        +ExcluirMensagemAsync(): Promise~Response~
+        +GarantirMensagemPadraoAsync(): Promise~Response~
+    }
+
+    class EstabelecimentoRepository {
+        +CriarEstabelecimento(estabelecimento: Estabelecimento): Promise
+        +ObterEstabelecimento(): Promise~Estabelecimento~
+        +AtualizarEstabelecimento(estabelecimento: Estabelecimento): Promise
+    }
+
+    class EstabelecimentoService {
+        +adicionarEstabelecimentoAsync(estabelecimento: Estabelecimento): Promise~Response~
+        +ObterEstabelecimentoAsync(): Promise~Response~
+        +AtualizarEstabelecimentoAsync(estabelecimento: Estabelecimento): Promise~Response~
+        -validarEstabelecimento(estabelecimento: Estabelecimento): void
+    }
+
+    class Estabelecimento {
+        +id: Integer
+        +nome: String
+        +telefone: String
+        +endereco: String
+        +logo: String
+    }
+
+    class CadastroInicial {
+        +useState(formData)
+        +useState(erro)
+        +useState(image)
+        +handleChange(name, value)
+        +handleSendData()
+        +pickImage()
+        +render()
+    }
+
+    class Atendimento {
+        +id: Integer
+        +nome: String
+        +servico: String
+        +data: String
+        +hora: String
+    }
+
+    class GerenciarMensagem {
+        +texto: string
+        +variaveis: List
+        +exibirSugestoes: bool
+        +modalVisible: bool
+        +handleInputChange(input: string): void
+        +inserirVariavel(variavel: string): void
+        +atualizarMensagemBanco(): void
+        +limparMensagem(): void
+        +formatarMensagem(): void
+        +useEffect(): void
+    }
+
+    class ListaClientes {
+        -useState~Array~clientes
+        -useState~String~filtroSelecionado
+        -theme: String
+        -textColor: String
+        -renderCliente(item): JSX.Element
+        -opcoes: Array
+        -useEffect(): void
+        +render(): JSX.Element
+    }
+
+    class Filtros {
+        +filtroSelecionado: String
+        +setFiltroSelecionado: Function
+        +lista: Array
+    }
+
     Agendamento "1" -- "*" Servico : contém >
     Agendamento "1" -- "*" Colaborador : vincula >
-    Colaborador "*" -- "*" Servico : oferece >
+    Colaborador "*" -- "*" Servico : vincula >
     AgendamentoService "1" -- "*" Agendamento : gerencia >
     ColaboradorService "1" -- "*" Colaborador : gerencia >
     ServicoService "1" -- "*" Servico : gerencia >
@@ -109,5 +193,9 @@ classDiagram
     ColaboradorService "1" --> ColaboradorRepository : usa >
     ServicoService "1" --> ServicoRepository : usa >
     ServicoRepository "1" --> RamoService : utiliza >
-
-```
+    EstabelecimentoService "1" --> EstabelecimentoRepository : utiliza >
+    MensagemService "1" --> MensagemRepository : utiliza >
+    Agendamento "1" --> Atendimento : gera >
+    Estabelecimento "1" --> CadastroInicial : inicializa >
+    GerenciarMensagem "1" --> MensagemRepository : utiliza >
+    ListaClientes "1" --> Filtros : aplica >
