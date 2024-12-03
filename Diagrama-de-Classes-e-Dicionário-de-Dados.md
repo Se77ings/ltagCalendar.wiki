@@ -292,6 +292,54 @@ classDiagram
 - **nome**: `string` - Nome do ramo.
 - **serviço**: `[]` - Todos os serviços que podem ser cadastrados em relação ao ramo selecionado.
 
+## 11. Estabelecimento
+- **id**: `int` -  Identificador único do estabelecimento.
+- **nome**: `string` - Método para atualizar um serviço existente.
+- **telefone**:  `string` - Telefone de contato do estabelecimento.
+- **endereco**:  `string` - Endereço do estabelecimento.
+- **logo**:  `img` - Caminho para a logo do estabelecimento.
+
+## 12. Atendimento 
+- **id**: `int` -  Identificador único do Atendimento.
+- **nome**: `string` - Nome do atendimento em específico.
+- **servico**:  `string` - Serviço que será prestado no atendimento.
+- **data**:  `date` - Data que será realizado o atendimento.
+- **hora**:  `dateTime` - A hora que será realizado a atendimento.
+
+## 13. MensagemRepository
+- **CriarMensagem: (mensagem: string)**: Método para criar uma nova mensagem.
+- **EditarMensagem: (mensagem: string)**: Método para editar uma mensagem existente.
+- **ObterMensagem: ()**: Método para retorna a mensagem atual.
+- **ExcluirMensagem: ()**: Método para excluir a mensagem.
+- **GarantirMensagemPadrao: ()**: Método para garantir que uma mensagem padrão esteja configurada.
+
+## 13. MensagemService 
+- **adicionarMensagem(mensagem: String)**: Método para adicionar uma nova mensagem.
+- **AtualizarMensagemAsync(mensagem: String)**: Método para atualizar uma mensagem existente.
+- **ObterMensagemAsync()**: Método para Obter uma mensagem.
+- **ObterMensagemFormatadaAsync(atendimento: Atendimento)**: Método para obter uma mensagem formatada.
+- **ExcluirMensagemAsync()**: Método para excluir uma mensagem.
+- **GarantirMensagemPadraoAsync()**: Método para iniciar com uma mensagem padrão.
+
+## 14. EstabelecimentoRepository 
+- **CriarEstabelecimento(estabelecimento: Estabelecimento)**: Método para criar um estabelecimento.
+- **ObterEstabelecimento()**: Método para obter os dados do estabelecimento.
+- **AtualizarEstabelecimento(estabelecimento: Estabelecimento)**: Método para atualizar os dados do estabelecimento.
+
+## 15. EstabelecimentoService 
+- **adicionarEstabelecimentoAsync(estabelecimento: Estabelecimento)**: Método para adiconar um estabelecimento.
+- **ObterEstabelecimentoAsync()**: Método para obter os dados do estabelecimento de forma assíncrona.
+- **AtualizarEstabelecimentoAsync(estabelecimento: Estabelecimento)**: Método para atualizar os dados do estabelecimento de forma assíncrona.
+- **validarEstabelecimento(estabelecimento: Estabelecimento)**: Método para validar os dados do estabelecimento.
+
+## 16. GerenciarMensagem 
+- **handleInputChange(input: string)**: Método para atualizar o texto da mensagem com base na entrada do usuário. 
+- **inserirVariavel(variavel: string)**: Método para inserir uma variável no texto da mensagem no ponto atual do cursor.
+- **atualizarMensagemBanco()**: Método para atualizar a mensagem no banco de dados com o texto atual.
+- **limparMensagem()**: Método para limpar o conteúdo do texto da mensagem.
+- **formatarMensagem():**: Método para aplicar formatação específica ao texto da mensagem, como substituição de variáveis por valores reais.
+
+
 ## Relacionamentos
 - **Agendamento contém Servicos**: Um agendamento pode ter vários serviços.
 - **Agendamento vincula Colaboradores**: Um agendamento pode estar associado a vários colaboradores.
