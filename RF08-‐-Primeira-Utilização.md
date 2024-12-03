@@ -10,3 +10,39 @@ Ação | <pre>**Cadastro de Estabelecimento:**<br> - O usuário, ao acessar a in
 Pré-condição | - O sistema deve estar instalado e não configurado.<br>- O usuário deve estar logado para iniciar o processo de configuração.
 Pós-condição | - O sistema deve estar configurado de acordo com as preferências do usuário.<br>- O processo de configuração é concluído e o usuário pode começar a usar o sistema com suas preferências.
 Efeitos colaterais | - Mudanças nas configurações podem afetar o comportamento do sistema e as preferências do usuário.
+
+```mermaid
+sequenceDiagram
+    participant User as Usuário
+    participant App as App
+    participant CadastroInicial as CadastroInicial Component
+    participant Services as Services (adicionarEstabelecimentoAsync & adicionarServico)
+    participant Toast as Toast Notification
+    participant Alert as Alert Dialog
+
+    User->>App: Abre a tela "Cadastro Inicial"
+    App->>CadastroInicial: Renderiza o componente
+    User->>CadastroInicial: Preenche o campo Nome
+    CadastroInicial->>CadastroInicial: Atualiza estado (formData.nome)
+    User->>CadastroInicial: Preenche o campo Telefone
+    CadastroInicial->>CadastroInicial: Formata telefone e atualiza estado (formData.telefone)
+    User->>CadastroInicial: Seleciona Ramo(s) e Serviço(s)
+    CadastroInicial->>CadastroInicial: Atualiza estado (formData.ramos, formData.servicos)
+    User->>CadastroInicial: Envia imagem do logotipo
+    CadastroInicial->>ImagePicker: Abre seletor de imagem
+    ImagePicker-->>CadastroInicial: Retorna imagem selecionada
+    CadastroInicial->>CadastroInicial: Atualiza estado (image)
+
+    User->>CadastroInicial: Clica no botão "Cadastrar"
+    CadastroInicial->>CadastroInicial: Valida dados
+    alt Dados válidos
+        CadastroInicial->>Services: Chama adicionarEstabelecimentoAsync
+        Services-->>CadastroInicial: Retorna sucesso ou erro
+        CadastroInicial->>Services: Chama adicionarServico para cada serviço selecionado
+        CadastroInicial->>Toast: Exibe notificação de sucesso
+        CadastroInicial->>DeviceEventEmitter: Emite evento "atualizarEstabelecimento"
+    else Dados inválidos
+        CadastroInicial->>CadastroInicial: Define erros no estado
+        CadastroInicial->>Alert: Exibe alerta de erro
+    end
+```
