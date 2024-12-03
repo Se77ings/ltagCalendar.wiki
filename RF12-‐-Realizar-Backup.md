@@ -10,3 +10,36 @@ Ação | <pre> Iniciar Backup:<br> - O administrador seleciona a opção "Realiz
 Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar o backup.<br>- O local de armazenamento deve estar configurado corretamente.
 Pós-condição | - Backup completo dos dados armazenados no local especificado.
 Efeitos colaterais | - Possíveis falhas de backup devido a falta de espaço ou falhas de rede.
+
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant App
+    participant FileSystem
+    participant Sharing
+
+    Usuário->>App: ExportDB(chamar backup)
+    App->>FileSystem: Verifica existência do arquivo (getInfoAsync)
+    FileSystem-->>App: Retorna existência do arquivo
+    alt Compartilhar é possível?
+        App->>Sharing: Verifica compatibilidade (isAvailableAsync)
+        Sharing-->>App: Compatível
+        App->>Sharing: Compartilha o arquivo
+        Sharing-->>App: Compartilhamento bem-sucedido
+        App->>Usuário: Exibe mensagem de sucesso
+    else Exportar via diretório
+        alt Plataforma Android
+            App->>FileSystem: Solicita permissão (requestDirectoryPermissionsAsync)
+            FileSystem-->>App: Permissão concedida
+            App->>FileSystem: Cria arquivo (createFileAsync)
+            App->>FileSystem: Escreve no arquivo
+            FileSystem-->>App: Sucesso
+            App->>Usuário: Exibe mensagem de sucesso
+        else Outro sistema operacional
+            App->>Sharing: Compartilha o arquivo
+            Sharing-->>App: Compartilhamento bem-sucedido
+            App->>Usuário: Exibe mensagem de sucesso
+        end
+    end
+    App->>Usuário: Mensagem de erro em falhas
+```
