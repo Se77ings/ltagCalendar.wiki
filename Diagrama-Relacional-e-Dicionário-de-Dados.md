@@ -32,6 +32,12 @@ erDiagram
         blob Logo
     }
 
+
+    MENSAGEMAGENDAMENTO{
+        int id PK
+        text Mensagem
+    }
+
     AGENDAMENTO_COLABORADOR {
         int AgendamentoId FK
         int ColaboradorId FK
