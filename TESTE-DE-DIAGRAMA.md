@@ -91,10 +91,10 @@ classDiagram
         +existeServicoComColaborador(servicoId): bool
     }
 
-    class RamoService {
+   class RamoService{
         +id: int
         +nome: string
-        +servicos: List<Servico>
+        +serviços: serviço[]
         +cadastrarServicosPorRamo(ramoId)
     }
 
@@ -128,6 +128,7 @@ classDiagram
         -validarEstabelecimento(estabelecimento: Estabelecimento): void
     }
 
+
     class Estabelecimento {
         +id: Integer
         +nome: String
@@ -136,53 +137,14 @@ classDiagram
         +logo: String
     }
 
-    class CadastroInicial {
-        +useState(formData)
-        +useState(erro)
-        +useState(image)
-        +handleChange(name, value)
-        +handleSendData()
-        +pickImage()
-        +render()
-    }
-
     class Atendimento {
         +id: Integer
-        +nome: String
-        +servico: String
-        +data: String
-        +hora: String
+        +Nome: String
+        +Servico: String
+        +Data: String
+        +Hora: String
     }
 
-    class GerenciarMensagem {
-        +texto: string
-        +variaveis: List
-        +exibirSugestoes: bool
-        +modalVisible: bool
-        +handleInputChange(input: string): void
-        +inserirVariavel(variavel: string): void
-        +atualizarMensagemBanco(): void
-        +limparMensagem(): void
-        +formatarMensagem(): void
-        +useEffect(): void
-    }
-
-    class ListaClientes {
-        -useState~Array~clientes
-        -useState~String~filtroSelecionado
-        -theme: String
-        -textColor: String
-        -renderCliente(item): JSX.Element
-        -opcoes: Array
-        -useEffect(): void
-        +render(): JSX.Element
-    }
-
-    class Filtros {
-        +filtroSelecionado: String
-        +setFiltroSelecionado: Function
-        +lista: Array
-    }
 
     Agendamento "1" -- "*" Servico : contém >
     Agendamento "1" -- "*" Colaborador : vincula >
@@ -193,11 +155,6 @@ classDiagram
     AgendamentoService "1" --> AgendamentoRepository : usa >
     ColaboradorService "1" --> ColaboradorRepository : usa >
     ServicoService "1" --> ServicoRepository : usa >
-    ServicoRepository "1" --> RamoService : utiliza >
-    EstabelecimentoService "1" --> EstabelecimentoRepository : utiliza >
-    MensagemService "1" --> MensagemRepository : utiliza >
-    Agendamento "1" --> Atendimento : gera >
-    Estabelecimento "1" --> CadastroInicial : inicializa >
-    GerenciarMensagem "1" --> MensagemRepository : utiliza >
-    ListaClientes "1" --> Filtros : aplica >
+    ServicoRepository "1" --> RamoService: usa >
+
 ```
