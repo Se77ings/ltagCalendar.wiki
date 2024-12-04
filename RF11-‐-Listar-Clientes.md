@@ -1,4 +1,4 @@
-RF05| Listar Clientes
+RF11| Listar Clientes
 -- | --
 Função | Exibir a lista de clientes com agendamentos, permitindo visualização e filtros.
 Descrição | O sistema permite a listagem dos clientes que possuem agendamentos registrados. A lista pode ser filtrada de acordo com o período selecionado pelo usuário. Cada cliente exibido contém informações como nome e telefone, e ao clicar em um cliente, o sistema exibe detalhes sobre ele.
