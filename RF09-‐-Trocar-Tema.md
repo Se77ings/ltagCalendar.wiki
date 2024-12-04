@@ -1,4 +1,4 @@
-| RF02          | Calendário |
+| RF09          | Trocar Tema|
 |---------------|-----------------| 
 | **Função**             | Alterar o tema do aplicativo entre claro e escuro. |
 | **Descrição**          | O sistema permite que o usuário alterne entre os temas claro e escuro para ajustar a aparência do aplicativo conforme sua preferência. |
