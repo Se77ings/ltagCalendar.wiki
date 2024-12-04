@@ -1,4 +1,4 @@
-RF05| Realizar Backup
+RF12| Realizar Backup
 -- | --
 Função | Permitir a realização de backup dos dados do sistema.
 Descrição | O sistema permite realizar backups periódicos e manuais dos dados armazenados, garantindo a segurança das informações em caso de falhas ou perda de dados.
