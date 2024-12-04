@@ -43,7 +43,6 @@ erDiagram
         int ColaboradorId FK
     }
 
-%% Adicionando uma nota explicativa:
     "Aqui são armazenados todos os agendamentos feitos pelo usuário."
 
     AGENDAMENTO_SERVICOS {
