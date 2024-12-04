@@ -1,11 +1,6 @@
 ## Diagrama Relacional
 
 ```mermaid
-note left of COLABORADOR
-        Colaboradores são os responsáveis
-        pela execução dos serviços
-        no agendamento.
-    end note
 erDiagram
     AGENDAMENTO {
         int id PK
