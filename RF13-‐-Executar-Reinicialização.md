@@ -1,4 +1,4 @@
-RF06| Executar Reinicialização
+RF13| Executar Reinicialização
 -- | --
 Função | Permitir a reinicialização do sistema para aplicação de alterações ou correções.
 Descrição | O sistema oferece uma funcionalidade para reiniciar o serviço, seja por solicitação do administrador ou devido a mudanças críticas no sistema que exijam reinicialização.
