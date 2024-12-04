@@ -1,4 +1,4 @@
-RF08| Primeira Utilização
+RF08| Primeira Utilização |
 -- | --
 Função | Garantir que o sistema execute um processo de configuração inicial ao ser utilizado pela primeira vez.
 Descrição | O sistema executa um processo de configuração ao ser iniciado pela primeira vez, incluindo a definição de preferências iniciais, a configuração de opções do usuário e a integração com sistemas necessários.
