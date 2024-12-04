@@ -43,6 +43,9 @@ erDiagram
         int ColaboradorId FK
     }
 
+%% Adicionando uma nota explicativa:
+    note of AGENDAMENTO: "Aqui são armazenados todos os agendamentos feitos pelo usuário."
+
     AGENDAMENTO_SERVICOS {
         int AgendamentoId FK
         int ServicoId FK
@@ -53,8 +56,6 @@ erDiagram
         int ColaboradorId FK
         int Afinidade
     }
-
-%% Adicionando uma nota explicativa:
 
 
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
