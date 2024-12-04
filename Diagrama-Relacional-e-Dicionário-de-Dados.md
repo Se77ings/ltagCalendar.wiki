@@ -48,10 +48,6 @@ erDiagram
         int ServicoId FK
     }
 
-    ARMAZENAMENTO DO TEMA {
-Armazenamos o nosso Tema utilizando uma biblioteca chamada de Theme Provider
-}
-
     SERVICOS_POR_COLABORADOR {
         int ServicoId FK
         int ColaboradorId FK
