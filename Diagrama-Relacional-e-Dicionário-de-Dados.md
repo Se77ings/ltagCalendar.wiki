@@ -54,6 +54,10 @@ erDiagram
         int Afinidade
     }
 
+%% Adicionando uma nota explicativa:
+    note right of AGENDAMENTO: "Aqui são armazenados todos os agendamentos feitos pelo usuário."
+
+
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
     COLABORADOR ||--o{ AGENDAMENTO_COLABORADOR : "trabalha em"
 
@@ -163,8 +167,11 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 - **Endereco**: Opcional, mas limitado a um máximo de 255 caracteres.
 - **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
 
-### 7. MENSAGEM AGENDAMENTO
+### 8. MENSAGEM AGENDAMENTO
 - **Id**: Chave composta única para garantir que a minha mensagem seja encontrada.
 - **Mensagem**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+
+### 9. TEMA
+- Utilizamos uma biblioteca chamada  React Context ( Teme Provider do React ) para guardar o tema que o aplicativo está utilizando e guardar o escolhido quando o usuário alterar.
 
 Essas restrições asseguram a integridade dos dados e previnem erros comuns na manipulação e operação das entidades do sistema.
