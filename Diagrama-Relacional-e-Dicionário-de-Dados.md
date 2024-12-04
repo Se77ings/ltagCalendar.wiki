@@ -54,7 +54,6 @@ erDiagram
         int Afinidade
     }
 
-%% Adicionando uma nota avulsa:
     note right of AGENDAMENTO
         Este é o modelo de agendamento
         com as informações básicas
