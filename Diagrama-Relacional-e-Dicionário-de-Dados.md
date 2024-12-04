@@ -43,7 +43,7 @@ erDiagram
         int ColaboradorId FK
     }
 
-    "Aqui são armazenados todos os agendamentos feitos pelo usuário."
+    "Alteração do Tema utilizando toggleTheme para pegar o tema atual e realizar a alteração para o novo tema"
 
     AGENDAMENTO_SERVICOS {
         int AgendamentoId FK
