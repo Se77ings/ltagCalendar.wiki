@@ -184,6 +184,14 @@ classDiagram
         +lista: Array
     }
 
+    class TrocaTema{
+        +theme: o tema atual ('light' ou 'dark').
+        +toggleTheme: a função que permite alternar o tema.
+    }
+
+
+
+
     Agendamento "1" -- "*" Servico : contém >
     Agendamento "1" -- "*" Colaborador : vincula >
     Colaborador "*" -- "*" Servico : vincula >
