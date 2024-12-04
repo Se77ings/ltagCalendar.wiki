@@ -55,7 +55,6 @@ erDiagram
     }
 
 %% Adicionando uma nota explicativa:
-    note right of AGENDAMENTO: "Aqui são armazenados todos os agendamentos feitos pelo usuário."
 
 
     AGENDAMENTO ||--o{ AGENDAMENTO_COLABORADOR : "tem"
