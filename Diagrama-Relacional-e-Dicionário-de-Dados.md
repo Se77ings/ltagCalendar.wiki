@@ -44,7 +44,7 @@ erDiagram
     }
 
 %% Adicionando uma nota explicativa:
-    note of AGENDAMENTO: "Aqui são armazenados todos os agendamentos feitos pelo usuário."
+    AGENDAMENTO: "Aqui são armazenados todos os agendamentos feitos pelo usuário."
 
     AGENDAMENTO_SERVICOS {
         int AgendamentoId FK
