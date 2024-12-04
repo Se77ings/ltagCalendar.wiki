@@ -9,7 +9,7 @@ Destino | O arquivo de backup é armazenado no local configurado pelo administra
 Ação | <pre> Iniciar Backup:<br> - O administrador seleciona a opção "Realizar Backup" na interface de administração.<br> - O sistema inicia o processo de backup, verificando os dados a serem copiados e o local de destino.<br><br> Validação:<br> - O sistema verifica se o local de armazenamento está acessível e se há espaço suficiente para o backup.<br> - Caso haja erro, uma mensagem é exibida ao usuário.<br><br> Backup Automático:<br> - O sistema realiza backups de forma automática com base no intervalo configurado.<br> - O administrador pode definir a frequência e o local de armazenamento para os backups automáticos.<br><br> Feedback ao Usuário:<br> - Após a conclusão do backup, o sistema exibe uma mensagem informando o sucesso ou falha do processo.<br></pre>
 Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar o backup.<br>- O local de armazenamento deve estar configurado corretamente.
 Pós-condição | - Backup completo dos dados armazenados no local especificado.
-Efeitos colaterais | - Possíveis falhas de backup devido a falta de espaço ou falhas de rede.
+Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
