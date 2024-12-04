@@ -1,4 +1,4 @@
-RF04| Compartilhar Mensagem
+RF10| Compartilhar Mensagem
 -- | --
 Função | Permitir o compartilhamento de mensagens formatadas com informações personalizadas.
 Descrição | O sistema permite criar, atualizar, excluir, obter e compartilhar mensagens personalizadas. Essas mensagens podem conter variáveis que são substituídas por dados específicos relacionados a atendimentos ou serviços.
