@@ -20,7 +20,7 @@ Pós-condição | - Criação: Novos serviços são adicionados ao banco de dado
     participant Servico
     participant ServicoRepository
 
-    User->>Sistema: Solicita cadastrar Serviços por Ramo(ramoId)
+    User->>Sistema: Solicita CadastrarServiçoPorRamo(ramoId)
     Sistema->>RamoDeAtividade: Verificar se ramoId existe
     RamoDeAtividade-->>Sistema: Retorna ramoSelecionado
     Sistema->>Servico: Itera sobre servicos do ramoSelecionado
