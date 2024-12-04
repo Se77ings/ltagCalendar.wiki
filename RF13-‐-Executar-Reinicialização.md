@@ -9,7 +9,7 @@ Destino | O sistema será reiniciado, aplicando alterações de configuração o
 Ação | <pre> Iniciar Reinicialização:<br> - O administrador seleciona a opção "Reiniciar Sistema" na interface de administração.<br> - O sistema solicita confirmação da ação para evitar reinicializações acidentais.<br><br> Execução:<br> - O sistema interrompe processos em andamento de forma segura e reinicia os serviços.<br><br> Feedback ao Usuário:<br> - Após a reinicialização, o sistema exibe uma mensagem de sucesso ou erro.<br> - Caso ocorra erro, o sistema fornece sugestões para resolução.
 Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar a reinicialização.<br>- Mudanças críticas devem estar prontas para serem aplicadas.
 Pós-condição | - Sistema reiniciado com as alterações ou correções aplicadas.
-Efeitos colaterais | - Durante a reinicialização, os serviços ficam temporariamente indisponíveis.
+Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
