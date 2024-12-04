@@ -44,6 +44,7 @@ erDiagram
     }
 
     "Alteração do Tema utilizando toggleTheme para pegar o tema atual e realizar a alteração para o novo tema"
+    "Armazenamento dos serviços dos ramos selecionados dentro de um vetor estático"
 
     AGENDAMENTO_SERVICOS {
         int AgendamentoId FK
@@ -170,7 +171,10 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 - **Id**: Chave composta única para garantir que a minha mensagem seja encontrada.
 - **Mensagem**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
 
-### 9. TEMA
+### 9. SERVIÇOS DOS RAMOS DE ATIVIDADE
+- Estamos guardando os serviços relacionados a um ramo de atividade em um vetor estático dentro do código para serem selecionados no primeiro cadastro do estabelecimento.
+
+### 10. TEMA
 - Utilizamos uma biblioteca chamada  React Context ( Teme Provider do React ) para guardar o tema que o aplicativo está utilizando e guardar o escolhido quando o usuário alterar.
 
 Essas restrições asseguram a integridade dos dados e previnem erros comuns na manipulação e operação das entidades do sistema.
