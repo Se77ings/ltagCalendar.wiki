@@ -48,7 +48,7 @@ erDiagram
         int ServicoId FK
     }
 
-    {Armazenamos o nosso Tema utilizando uma biblioteca chamada de Theme Provider}
+    ARMAZENAMENTO DO TEMA {Armazenamos o nosso Tema utilizando uma biblioteca chamada de Theme Provider}
 
     SERVICOS_POR_COLABORADOR {
         int ServicoId FK
