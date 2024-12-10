@@ -168,7 +168,7 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 - **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
 
 ### 8. MENSAGEM AGENDAMENTO
-- **Id**: Chave composta única para garantir que a minha mensagem seja encontrada.
+- int id PK: Chave composta única para garantir que a minha mensagem seja encontrada.
 - **Mensagem**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
 
 ### 9. SERVIÇOS DOS RAMOS DE ATIVIDADE
