@@ -1,7 +1,7 @@
 RF11| Listar Clientes
 -- | --
 Função | Exibir a lista de clientes com agendamentos, permitindo visualização e filtros.
-Descrição | O sistema permite a listagem dos clientes que possuem agendamentos registrados. A lista pode ser filtrada de acordo com o período selecionado pelo usuário. Cada cliente exibido contém informações como nome e telefone, e ao clicar em um cliente, o sistema exibe detalhes sobre ele.
+Descrição | Este requisito funcional descreve de maneira clara e objetiva como o sistema deve comportar-se ao filtrar e exibir clientes com agendamentos, levando em consideração todas as variáveis envolvidas, como entradas e saídas do sistema.
 Entradas | - Nome do Cliente: Texto inserido pelo usuário no campo de busca, Filtro Selecionado: Opção de filtro escolhida, como "Todo o período", "Última semana", "Últimos 30 dias", etc e Intervalo de Datas: Data de início e data de fim, caso o filtro "personalizado" seja selecionado.
 Origem | - O valor do nomeCliente vem do campo de entrada de texto (TextInput), o filtroSelecionado e o intervalo vêm das opções de filtro definidas no componente de Filtros e a seleção de datas para o intervalo vem do componente DateTimePicker.
 Saída | - Lista de Clientes: Exibição dos clientes filtrados de acordo com o nome, intervalo de datas e filtro selecionado. Se não houver clientes correspondentes, uma mensagem de "Nenhum cliente encontrado" será exibida.
