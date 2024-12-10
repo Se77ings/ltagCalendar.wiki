@@ -129,21 +129,23 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 # Restrições
 
 ### 1. AGENDAMENTO
-- **Nome**: Deve ter um limite de caracteres, por exemplo, até 100 caracteres, e não deve permitir valores nulos.
-- **Telefone**: Deve seguir um formato válido para números de telefone, com validação de formato específico (ex.: "(XX) XXXXX-XXXX").
-- **Data e Hora**: Devem ser restritas para aceitar apenas datas e horários futuros ao momento de criação do agendamento. O par Data/Hora deve ser único para cada agendamento, para evitar duplicidade.
-- **Finalizado**: Valor padrão `0` (não finalizado) e aceitar apenas `1` ou `0` (1 ou 0, conforme o sistema de banco de dados).
+- **id** (int, PK): Identificador único do Agendamento. É a chave primária da tabela e serve para diferenciar cada Agendamento de forma única no sistema.
+- *Nome** (string): Deve ter um limite de caracteres, por exemplo, até 100 caracteres, e não deve permitir valores nulos.
+- **Telefone** (string): Deve seguir um formato válido para números de telefone, com validação de formato específico (ex.: "(XX) XXXXX-XXXX").
+- **Data** (date): Devem ser restritas para aceitar apenas datas e horários futuros ao momento de criação do agendamento. O par Data/Hora deve ser único para cada agendamento, para evitar duplicidade.
+- **Finalizado** (Boolean): Valor padrão `0` (não finalizado) e aceitar apenas `1` ou `0` (1 ou 0, conforme o sistema de banco de dados).
 - **Relação com ESTABELECIMENTO**: Agendamento só pode ser realizado se houver um estabelecimento cadastrado.
 
 ### 2. COLABORADOR
-- **Nome**: Deve ter limite de caracteres, como 100 caracteres, e não deve permitir valores nulos.
+  - **id** (int, PK): Identificador único do Colaborador. É a chave primária da tabela e serve para diferenciar cada Colaboradorde forma única no sistema.
+- *Nome** (string): Deve ter limite de caracteres, como 100 caracteres, e não deve permitir valores nulos.
 - **Relação com ESTABELECIMENTO**: O colaborador só pode ser cadastrado se houver um estabelecimento vinculado. Cada colaborador deve estar atrelado a um único estabelecimento.
 
 ### 3. SERVICO
-- **Nome**: Deve ser único para evitar duplicidade de serviços e ter um limite, por exemplo, de 100 caracteres.
-- **Descricao**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
-- **Favorito**: Valor padrão `0`, aceitando apenas `1` ou `0`.
-- **Desabilitado**: Valor padrão `false`, aceitando apenas `true` ou `false`. Um serviço desabilitado não deve ser exibido para agendamentos.
+- **Nome** (string): Deve ser único para evitar duplicidade de serviços e ter um limite, por exemplo, de 100 caracteres.
+- **Descrição** (string): Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+- **Favorito** (Boolean): Valor padrão `0`, aceitando apenas `1` ou `0`.
+- **Desabilitato** (Boolean): Valor padrão `false`, aceitando apenas `true` ou `false`. Um serviço desabilitado não deve ser exibido para agendamentos.
 
 ### 4. AGENDAMENTO_COLABORADOR
 - **AgendamentoId** e **ColaboradorId**: Chave composta única para garantir que um colaborador não possa ser associado ao mesmo agendamento mais de uma vez.
@@ -162,14 +164,14 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 - **FK ColaboradorId**: Deve referenciar um colaborador existente.
 
 ### 7. ESTABELECIMENTO
-- **Nome**: Deve ser único para evitar duplicidade de estabelecimentos, e ter um limite de caracteres, por exemplo, 100 caracteres.
-- **Telefone**: Deve seguir um formato válido para números de telefone e não deve permitir valores nulos.
-- **Endereco**: Opcional, mas limitado a um máximo de 255 caracteres.
-- **Logo**: Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
+- **Nome** (string): Deve ser único para evitar duplicidade de estabelecimentos, e ter um limite de caracteres, por exemplo, 100 caracteres.
+- **Telefone** (string): Deve seguir um formato válido para números de telefone e não deve permitir valores nulos.
+- **Endereço** (string): Opcional, mas limitado a um máximo de 255 caracteres.
+- **Logo** (Blob): Opcional, mas deve seguir um limite de tamanho em bytes para evitar consumo excessivo de armazenamento.
 
 ### 8. MENSAGEM AGENDAMENTO
-- int id PK: Chave composta única para garantir que a minha mensagem seja encontrada.
-- **Mensagem**: Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
+- **id** (int, PK): Chave composta única para garantir que a minha mensagem seja encontrada.
+- **Mensagem** (text): Deve ter um limite de caracteres (por exemplo, até 500 caracteres).
 
 ### 9. SERVIÇOS DOS RAMOS DE ATIVIDADE
 - Estamos guardando os serviços relacionados a um ramo de atividade em um vetor estático dentro do código para serem selecionados no primeiro cadastro do estabelecimento.
