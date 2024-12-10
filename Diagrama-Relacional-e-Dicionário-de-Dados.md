@@ -30,6 +30,7 @@ erDiagram
         string Telefone
         string Endereco
         blob Logo
+        Theme String
     }
 
 
@@ -76,33 +77,33 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 ## 1. AGENDAMENTO
 - **Descrição**: Representa um agendamento feito pelo usuário.
 - **Atributos**:
-  - **id** (int, PK): Identificador único do agendamento.
-  - **Nome** (string): Nome do cliente que fez o agendamento.
-  - **Telefone** (string): Telefone de contato do cliente.
-  - **Data** (date): Data do agendamento.
-  - **Hora** (time): Hora do agendamento.
-  - **Finalizado** (boolean): Indica se o agendamento foi concluído (1) ou não (0).
+  - **id** (int, PK, NOT NULL): Identificador único do agendamento.
+  - **Nome** (string, NOT NULL): Nome do cliente que fez o agendamento.
+  - **Telefone** (string, NOT NULL): Telefone de contato do cliente.
+  - **Data** (date, NOT NULL): Data do agendamento.
+  - **Hora** (time, NOT NULL): Hora do agendamento.
+  - **Finalizado** (boolean, NOT NULL): Indica se o agendamento foi concluído (1) ou não (0).
 
 ## 2. COLABORADOR
 - **Descrição**: Representa um colaborador que pode atender os agendamentos.
 - **Atributos**:
-  - **id** (int, PK): Identificador único do colaborador.
-  - **Nome** (string): Nome do colaborador.
+  - **id** (int, PK, NOT NULL): Identificador único do colaborador.
+  - **Nome** (string, NOT NULL): Nome do colaborador.
 
 ## 3. SERVICO
 - **Descrição**: Representa os serviços que podem ser agendados.
 - **Atributos**:
-  - **id** (int, PK): Identificador único do serviço.
-  - **Nome** (string): Nome do serviço.
-  - **Descricao** (string): Descrição detalhada do serviço.
-  - **Favorito** (boolean): Indica se o serviço é marcado como favorito (1) ou não (0).
-  - **Desabilitado** (boolean): Indica se o serviço está desabilitado (1) ou ativo (0).
+  - **id** (int, PK, NOT NULL): Identificador único do serviço.
+  - **Nome** (string, NOT NULL): Nome do serviço.
+  - **Descricao** (string, NOT NULL): Descrição detalhada do serviço.
+  - **Favorito** (boolean, NOT NULL): Indica se o serviço é marcado como favorito (1) ou não (0).
+  - **Desabilitado** (boolean, NOT NULL): Indica se o serviço está desabilitado (1) ou ativo (0).
 
 ## 4. AGENDAMENTO_COLABORADOR
 - **Descrição**: Relação entre agendamentos e colaboradores, indicando qual colaborador atende um agendamento específico.
 - **Atributos**:
-  - **AgendamentoId** (int, FK): Identificador do agendamento (referencia o id em AGENDAMENTO).
-  - **ColaboradorId** (int, FK): Identificador do colaborador (referencia o id em COLABORADOR).
+  - **AgendamentoId** (int, FK, NOT NULL): Identificador do agendamento (referencia o id em AGENDAMENTO).
+  - **ColaboradorId** (int, FK, NOT NULL): Identificador do colaborador (referencia o id em COLABORADOR).
 
 ## 5. AGENDAMENTO_SERVIÇOS
 - **Descrição**: Relação entre agendamentos e serviços, indicando quais serviços estão incluídos em um agendamento.
@@ -113,18 +114,19 @@ O dicionário de dados a seguir detalha cada entidade presente no banco de dados
 ## 6. SERVIÇOS_POR_COLABORADOR
 - **Descrição**: Relação entre serviços e colaboradores, indicando quais serviços cada colaborador pode oferecer e sua afinidade.
 - **Atributos**:
-  - **ServicoId** (int, FK): Identificador do serviço (referencia o id em SERVICO).
-  - **ColaboradorId** (int, FK): Identificador do colaborador (referencia o id em COLABORADOR).
-  - **Afinidade** (int): Indica a afinidade do colaborador com o serviço (valor que pode ser usado para determinar a preferência de alocação).
+  - **ServicoId** (int, FK, NOT NULL): Identificador do serviço (referencia o id em SERVICO).
+  - **ColaboradorId** (int, FK, NOT NULL): Identificador do colaborador (referencia o id em COLABORADOR).
+  - **Afinidade** (int, NOT NULL): Indica a afinidade do colaborador com o serviço (valor que pode ser usado para determinar a preferência de alocação).
 
 ## 7. ESTABELECIMENTO
 - **Descrição**: Contém os dados do estabelecimento, que será obrigatório serem cadastrados logo no primeiro acesso.
 - **Atributos**:
-  - **id** (int, PK): Identificador único do estabelecimento. É a chave primária da tabela e serve para diferenciar cada estabelecimento de forma única no sistema.
-  - **Nome** (string): Nome do estabelecimento, utilizado para identificar o local na interface do usuário e em outras operações.
-  - **Telefone** (string): Número de telefone de contato do estabelecimento, que pode ser usado para comunicação direta com o local.
+  - **id** (int, PK, NOT NULL): Identificador único do estabelecimento. É a chave primária da tabela e serve para diferenciar cada estabelecimento de forma única no sistema.
+  - **Nome** (string, NOT NULL): Nome do estabelecimento, utilizado para identificar o local na interface do usuário e em outras operações.
+  - **Telefone** (string, NOT NULL): Número de telefone de contato do estabelecimento, que pode ser usado para comunicação direta com o local.
   - **Endereco** (string, opcional): Endereço físico do estabelecimento, útil para fornecer a localização exata onde os serviços são realizados.
   - **Logo** (blob, opcional): Imagem de logo do estabelecimento em formato binário, que pode ser exibida na interface para representação visual da marca do local.
+- **Theme** (string, opcional): Para guardar o tema que o usuário selecionar e sempre que ele entrar no estabelecimento, estar no mesmo tema.
 
 # Restrições
 
