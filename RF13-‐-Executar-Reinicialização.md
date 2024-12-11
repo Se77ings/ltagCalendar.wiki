@@ -14,7 +14,6 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-   sequenceDiagram
     participant U as Usuário
     participant App as Aplicativo
     participant DB as Database
