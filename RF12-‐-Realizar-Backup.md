@@ -20,38 +20,38 @@ sequenceDiagram
     participant SH as Sharing
 
     U->>App: Solicita backup (compartilhar = true/false)
-    App->>App: Chama exportDB(compartilhar)
+    App->>App: exportDB(compartilhar)
     
     alt Compartilhar = true
-        App->>SH: Chama Sharing.isAvailableAsync()
+        App->>SH: Sharing.isAvailableAsync()
         SH-->>App: Retorna disponibilidade de compartilhamento
         alt Compartilhamento disponível
-            App->>FS: Chama FileSystem.documentDirectory
-            App->>SH: Chama Sharing.shareAsync(dbPath)
+            App->>FS: FileSystem.documentDirectory
+            App->>SH: Sharing.shareAsync(dbPath)
             SH-->>App: Confirmação de compartilhamento
-            App->>TS: Chama showToast("Banco de dados compartilhado com sucesso!")
+            App->>TS: showToast("Banco de dados compartilhado com sucesso!")
         else
             App->>TS: Chama showToast("A funcionalidade de compartilhamento não está disponível.")
         end
     else Compartilhar = false
-        App->>FS: Chama FileSystem.getInfoAsync(dbPath)
+        App->>FS: FileSystem.getInfoAsync(dbPath)
         FS-->>App: Retorna se o arquivo existe
         alt Arquivo existe
-            App->>FS: Chama FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync()
+            App->>FS: FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync()
             FS-->>App: Retorna permissões do diretório
             alt Permissões concedidas
-                App->>FS: Chama FileSystem.StorageAccessFramework.createFileAsync()
+                App->>FS: FileSystem.StorageAccessFramework.createFileAsync()
                 FS-->>App: Retorna URI do arquivo criado
-                App->>FS: Chama FileSystem.readAsStringAsync(dbPath)
+                App->>FS: FileSystem.readAsStringAsync(dbPath)
                 FS-->>App: Retorna conteúdo do banco de dados
-                App->>FS: Chama FileSystem.StorageAccessFramework.writeAsStringAsync()
+                App->>FS: FileSystem.StorageAccessFramework.writeAsStringAsync()
                 FS-->>App: Confirma escrita do arquivo
-                App->>TS: Chama showToast("Banco de dados exportado com sucesso!")
+                App->>TS: showToast("Banco de dados exportado com sucesso!")
             else
-                App->>TS: Chama showToast("Permissão negada para acessar o diretório.")
+                App->>TS: showToast("Permissão negada para acessar o diretório.")
             end
         else
-            App->>TS: Chama showToast("O arquivo do banco de dados não foi encontrado.")
+            App->>TS: showToast("O arquivo do banco de dados não foi encontrado.")
         end
     end
 ```
