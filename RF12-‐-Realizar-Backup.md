@@ -7,7 +7,7 @@ Origem | - O banco de dados SQLite armazenado localmente no dispositivo no dispo
 Saída | - Mensagem de sucesso ou erro exibida ao usuário via pop-up.<br>- Arquivo de backup gerado e armazenado no local especificado.
 Destino | O backup do banco de dados pode ser salvo em um diretório selecionado pelo usuário no dispositivo ou compartilhado após ser executado o backup.
 Ação | <pre> - A função verifica a existência do banco de dados <br> - Verifica se o compartilhamento está disponível no dispositivo. <br> - Compartilha o banco de dados. <br> - Solicita permissões para acessar o diretório no Android.<br> Cria um arquivo no diretório especificado e copia o conteúdo do banco de dados para ele.<br></pre>
-Pré-condição | -O usuário tem permissão para acessar os diretórios de armazenamento, se necessário.<br>
+Pré-condição | -O usuário tem permissão para acessar os diretórios de armazenamento, se necessário ( Podendo ter uma senha para o salvamento ).<br>
 Pós-condição | -O banco de dados é copiado para o diretório ou compartilhado conforme a escolha do usuário. <br> O usuário recebe uma notificação indicando se o backup foi bem-sucedido ou se ocorreu algum erro. <br>
 Efeitos colaterais | - Nenhum.
 
