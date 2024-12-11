@@ -1,45 +1,57 @@
 RF12| Realizar Backup
 -- | --
 Função | Permitir a realização de backup dos dados do sistema.
-Descrição | O sistema permite realizar backups periódicos e manuais dos dados armazenados, garantindo a segurança das informações em caso de falhas ou perda de dados.
+Descrição | A função exportDB realiza o backup do banco de dados. Dependendo da opção escolhida pelo usuário, ela pode exportar o banco de dados para um arquivo ou compartilhá-lo diretamente após o salvamento,. O arquivo é criado no dispositivo selecionando um diretório especificado.
 Entradas | - Instrução de Backup (manual ou automático)<br>- Intervalo de Tempo (para backups automáticos)<br>- Local de Armazenamento (destino do backup)
-Origem | - Backup Manual: O administrador aciona o processo de backup a partir da interface de administração.<br>- Backup Automático: O sistema realiza backups automaticamente de acordo com o intervalo configurado.
+Origem | - O banco de dados SQLite armazenado localmente no dispositivo no dispositivo do usuário (Sistema Android ou iOS).
 Saída | - Mensagem de sucesso ou erro exibida ao usuário via pop-up.<br>- Arquivo de backup gerado e armazenado no local especificado.
-Destino | O arquivo de backup é armazenado no local configurado pelo administrador (servidor local, nuvem, etc.).
-Ação | <pre> Iniciar Backup:<br> - O administrador seleciona a opção "Realizar Backup" na interface de administração.<br> - O sistema inicia o processo de backup, verificando os dados a serem copiados e o local de destino.<br><br> Validação:<br> - O sistema verifica se o local de armazenamento está acessível e se há espaço suficiente para o backup.<br> - Caso haja erro, uma mensagem é exibida ao usuário.<br><br> Backup Automático:<br> - O sistema realiza backups de forma automática com base no intervalo configurado.<br> - O administrador pode definir a frequência e o local de armazenamento para os backups automáticos.<br><br> Feedback ao Usuário:<br> - Após a conclusão do backup, o sistema exibe uma mensagem informando o sucesso ou falha do processo.<br></pre>
-Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar o backup.<br>- O local de armazenamento deve estar configurado corretamente.
-Pós-condição | - Backup completo dos dados armazenados no local especificado.
+Destino | O backup do banco de dados pode ser salvo em um diretório selecionado pelo usuário no dispositivo ou compartilhado após ser executado o backup.
+Ação | <pre> - A função verifica a existência do banco de dados <br> - Verifica se o compartilhamento está disponível no dispositivo. <br> - Compartilha o banco de dados. <br> - Solicita permissões para acessar o diretório no Android.<br> Cria um arquivo no diretório especificado e copia o conteúdo do banco de dados para ele.<br></pre>
+Pré-condição | -O usuário tem permissão para acessar os diretórios de armazenamento, se necessário.<br>
+Pós-condição | -O banco de dados é copiado para o diretório ou compartilhado conforme a escolha do usuário. <br> O usuário recebe uma notificação indicando se o backup foi bem-sucedido ou se ocorreu algum erro. <br>
 Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant Usuário
-    participant App
-    participant FileSystem
-    participant Sharing
+    participant U as Usuário
+    participant App as Aplicativo
+    participant FS as FileSystem
+    participant TS as Toast
+    participant SH as Sharing
 
-    Usuário->>App: ExportDB(chamar backup)
-    App->>FileSystem: Verifica existência do arquivo (getInfoAsync)
-    FileSystem-->>App: Retorna existência do arquivo
-    alt Compartilhar é possível?
-        App->>Sharing: Verifica compatibilidade (isAvailableAsync)
-        Sharing-->>App: Compatível
-        App->>Sharing: Compartilha o arquivo
-        Sharing-->>App: Compartilhamento bem-sucedido
-        App->>Usuário: Exibe mensagem de sucesso
-    else Exportar via diretório
-        alt Plataforma Android
-            App->>FileSystem: Solicita permissão (requestDirectoryPermissionsAsync)
-            FileSystem-->>App: Permissão concedida
-            App->>FileSystem: Cria arquivo (createFileAsync)
-            App->>FileSystem: Escreve no arquivo
-            FileSystem-->>App: Sucesso
-            App->>Usuário: Exibe mensagem de sucesso
-        else Outro sistema operacional
-            App->>Sharing: Compartilha o arquivo
-            Sharing-->>App: Compartilhamento bem-sucedido
-            App->>Usuário: Exibe mensagem de sucesso
+    U->>App: Solicita backup (compartilhar = true/false)
+    App->>App: Chama exportDB(compartilhar)
+    
+    alt Compartilhar = true
+        App->>SH: Chama Sharing.isAvailableAsync()
+        SH-->>App: Retorna disponibilidade de compartilhamento
+        alt Compartilhamento disponível
+            App->>FS: Chama FileSystem.documentDirectory
+            App->>SH: Chama Sharing.shareAsync(dbPath)
+            SH-->>App: Confirmação de compartilhamento
+            App->>TS: Chama showToast("Banco de dados compartilhado com sucesso!")
+        else
+            App->>TS: Chama showToast("A funcionalidade de compartilhamento não está disponível.")
+        end
+    else Compartilhar = false
+        App->>FS: Chama FileSystem.getInfoAsync(dbPath)
+        FS-->>App: Retorna se o arquivo existe
+        alt Arquivo existe
+            App->>FS: Chama FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync()
+            FS-->>App: Retorna permissões do diretório
+            alt Permissões concedidas
+                App->>FS: Chama FileSystem.StorageAccessFramework.createFileAsync()
+                FS-->>App: Retorna URI do arquivo criado
+                App->>FS: Chama FileSystem.readAsStringAsync(dbPath)
+                FS-->>App: Retorna conteúdo do banco de dados
+                App->>FS: Chama FileSystem.StorageAccessFramework.writeAsStringAsync()
+                FS-->>App: Confirma escrita do arquivo
+                App->>TS: Chama showToast("Banco de dados exportado com sucesso!")
+            else
+                App->>TS: Chama showToast("Permissão negada para acessar o diretório.")
+            end
+        else
+            App->>TS: Chama showToast("O arquivo do banco de dados não foi encontrado.")
         end
     end
-    App->>Usuário: Mensagem de erro em falhas
 ```
