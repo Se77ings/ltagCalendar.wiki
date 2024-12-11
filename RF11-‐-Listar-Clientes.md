@@ -13,30 +13,31 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant User as Usuário
-    participant ListaClientes as Componente ListaClientes
-    participant Filtros as Componente Filtros
-    participant AgendamentoService as Serviço de Agendamento
-    participant DatePicker as DateTimePicker
+    participant User
+    participant ListaClientes
+    participant Filtros
+    participant DateTimePicker
+    participant agendamentoService
+    
+    User->>ListaClientes: Insere nomeCliente
+    ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
+    agendamentoService-->>ListaClientes: clientesFiltrados
+    ListaClientes->>User: Exibe lista de clientes
 
-    User->>ListaClientes: Acessa a página de lista de clientes
-    activate ListaClientes
-    ListaClientes->>Filtros: Exibe opções de filtro
-    User->>Filtros: Seleciona filtro (ex: "personalizado")
-    Filtros-->>ListaClientes: Retorna filtro selecionado
-    ListaClientes->>DatePicker: Solicita intervalo de datas (se personalizado)
-    User->>DatePicker: Seleciona Data Início e Data Fim
-    DatePicker-->>ListaClientes: Retorna intervalo de datas
+    User->>Filtros: Seleciona filtro
+    Filtros->>ListaClientes: setFiltroSelecionado(filtro)
+    ListaClientes->>ListaClientes: carregarClientes()
 
-    ListaClientes->>AgendamentoService: Chama filtrarClientes(filtro, dataInicio, dataFim)
-    activate AgendamentoService
-    AgendamentoService-->>ListaClientes: Retorna lista de clientes filtrados
-    deactivate AgendamentoService
+    User->>DateTimePicker: Seleciona dataInicio
+    DateTimePicker-->>ListaClientes: onChange(dataInicio)
+    ListaClientes->>ListaClientes: handleDataChange(event, selectedDate, "dataInicio")
 
-    ListaClientes-->>User: Exibe lista de clientes
-    deactivate ListaClientes
+    User->>DateTimePicker: Seleciona dataFim
+    DateTimePicker-->>ListaClientes: onChange(dataFim)
+    ListaClientes->>ListaClientes: handleDataChange(event, selectedDate, "dataFim")
 
-    alt Nenhum cliente encontrado
-        ListaClientes-->>User: Exibe mensagem "Nenhum cliente encontrado."
+    ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
+    agendamentoService-->>ListaClientes: clientesFiltrados
+    ListaClientes->>User: Exibe lista de clientes
     end
 ```
