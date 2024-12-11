@@ -13,30 +13,30 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant User
+    participant Usuario
     participant ListaClientes
     participant Filtros
     participant DateTimePicker
     participant agendamentoService
     
-    User->>ListaClientes: nomeCliente
+    Usuario->>ListaClientes: nomeCliente
     ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
     agendamentoService-->>ListaClientes: clientesFiltrados
-    ListaClientes->>User: Exibe lista de clientes
+    ListaClientes->>Usuario: Exibe lista de clientes
 
-    User->>Filtros: Seleciona filtro
+    Usuario->>Filtros: Seleciona filtro
     Filtros->>ListaClientes: setFiltroSelecionado(filtro)
     ListaClientes->>ListaClientes: carregarClientes()
 
-    User->>DateTimePicker: dataInicio
+    Usuario->>DateTimePicker: dataInicio
     DateTimePicker-->>ListaClientes: onChange(dataInicio)
     ListaClientes->>ListaClientes: handleDataChange(event, selectedDate, "dataInicio")
 
-    User->>DateTimePicker: Seleciona dataFim
+    Usuario->>DateTimePicker: Seleciona dataFim
     DateTimePicker-->>ListaClientes: onChange(dataFim)
     ListaClientes->>ListaClientes: handleDataChange(event, selectedDate, "dataFim")
 
     ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
     agendamentoService-->>ListaClientes: clientesFiltrados
-    ListaClientes->>User: Exibe lista de clientes
+    ListaClientes->>Usuario: Exibe lista de clientes
 ```
