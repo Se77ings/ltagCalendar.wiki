@@ -39,5 +39,4 @@ sequenceDiagram
     ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
     agendamentoService-->>ListaClientes: clientesFiltrados
     ListaClientes->>User: Exibe lista de clientes
-    end
 ```
