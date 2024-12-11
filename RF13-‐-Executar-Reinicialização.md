@@ -20,9 +20,9 @@ sequenceDiagram
     participant TS as Toast
 
     U->>App: Solicita reinicialização (limpar banco de dados)
-    App->>App: Chama clearDatabase()
-    App->>DB: Chama limpaDatabase()
+    App->>App: clearDatabase()
+    App->>DB: limpaDatabase()
     DB-->>App: Confirmação de limpeza do banco de dados
-    App->>TS: Chama showToast("Erro ao limpar banco de dados") alt Se erro
-    App->>TS: Chama showToast("Banco de dados limpo com sucesso!") alt Sucesso
+    App->>TS: showToast("Erro ao limpar banco de dados") alt Se erro
+    App->>TS: showToast("Banco de dados limpo com sucesso!") alt Sucesso
 ```
