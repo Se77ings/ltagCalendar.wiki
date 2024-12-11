@@ -14,32 +14,16 @@ Efeitos colaterais | - Nenhum.
 
 ```mermaid
 sequenceDiagram
-    participant Usuário
-    participant App
-    participant FileSystem
-    participant SQLite
+   sequenceDiagram
+    participant U as Usuário
+    participant App as Aplicativo
+    participant DB as Database
+    participant TS as Toast
 
-    Usuário->>App: Inicia importação (importDb)
-    App->>DocumentPicker: Seleciona arquivo (getDocumentAsync)
-    DocumentPicker-->>App: Retorna URI do arquivo
-    alt Banco de dados existe
-        App->>Usuário: Exibe alerta de substituição
-        Usuário-->>App: Confirma substituição
-        App->>SQLite: Fecha conexão com banco
-        App->>FileSystem: Remove banco atual
-        FileSystem-->>App: Banco removido com sucesso
-        App->>FileSystem: Substitui banco pelo novo (copyAsync)
-        FileSystem-->>App: Substituição bem-sucedida
-        App->>SQLite: Reabre banco de dados
-        SQLite-->>App: Conexão reaberta com sucesso
-        App->>Usuário: Mensagem de sucesso
-    else Novo banco
-        App->>SQLite: Fecha conexão com banco
-        App->>FileSystem: Substitui banco pelo novo (copyAsync)
-        FileSystem-->>App: Substituição bem-sucedida
-        App->>SQLite: Reabre banco de dados
-        SQLite-->>App: Conexão reaberta com sucesso
-        App->>Usuário: Mensagem de sucesso
-    end
-    App->>Usuário: Mensagem de erro em falhas
+    U->>App: Solicita reinicialização (limpar banco de dados)
+    App->>App: Chama clearDatabase()
+    App->>DB: Chama limpaDatabase()
+    DB-->>App: Confirmação de limpeza do banco de dados
+    App->>TS: Chama showToast("Erro ao limpar banco de dados") alt Se erro
+    App->>TS: Chama showToast("Banco de dados limpo com sucesso!") alt Sucesso
 ```
