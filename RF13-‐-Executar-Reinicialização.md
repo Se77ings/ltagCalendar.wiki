@@ -1,14 +1,15 @@
 RF13| Executar Reinicialização
 -- | --
-Função | Permitir a reinicialização do sistema para aplicação de alterações ou correções.
-Descrição | O sistema oferece uma funcionalidade para reiniciar o serviço, seja por solicitação do administrador ou devido a mudanças críticas no sistema que exijam reinicialização.
-Entradas | - Instrução de Reinicialização (manual ou programada)<br>- Razão da Reinicialização (opcional, caso seja configurado um motivo)
-Origem | - Reinicialização Manual: O administrador aciona a reinicialização pela interface do sistema.<br>- Reinicialização Programada: O sistema reinicia automaticamente em intervalos específicos ou após alterações críticas.
-Saída | - Mensagem informando o sucesso ou erro na reinicialização.<br>- Sistema reiniciado com aplicação das mudanças configuradas.
-Destino | O sistema será reiniciado, aplicando alterações de configuração ou resolvendo falhas.
-Ação | <pre> Iniciar Reinicialização:<br> - O administrador seleciona a opção "Reiniciar Sistema" na interface de administração.<br> - O sistema solicita confirmação da ação para evitar reinicializações acidentais.<br><br> Execução:<br> - O sistema interrompe processos em andamento de forma segura e reinicia os serviços.<br><br> Feedback ao Usuário:<br> - Após a reinicialização, o sistema exibe uma mensagem de sucesso ou erro.<br> - Caso ocorra erro, o sistema fornece sugestões para resolução.
-Pré-condição | - O sistema deve estar em execução.<br>- O usuário deve ser um administrador para realizar a reinicialização.<br>- Mudanças críticas devem estar prontas para serem aplicadas.
-Pós-condição | - Sistema reiniciado com as alterações ou correções aplicadas.
+Função | Nesse requisito a função clearDatabase apaga os dados no banco de dados, efetivamente reinicializando-o. Isso é feito através da limpeza do banco de dados, removendo todas as informações armazenadas.
+Descrição | O sistema oferece uma funcionalidade para reiniciar todos os dados do App, voltando para as configurações iniciais.
+Entradas | - Nenhuma entrada explícita (é uma função que será chamada para limpar o banco de dados), só tem que ser confirmado se o usuário quer mesmo realizar a Reinicialização.
+Origem | - Após a Reinicialização, o usuário volta para a tela principal, direto para o passo a passo do usuário, como se fosse entrar no sistema pela primeira vez.
+Saída | - Caso a operação de reinicialização (limpeza) seja bem-sucedida: Mensagem de sucesso exibida através de um Toast ou Caso ocorra algum erro: Mensagem de erro exibida através de um Toast.
+Destino | O banco de dados ltagDatabase será apagado e reinicializado, sem dados anteriores.
+Ação | A função chama a função limpaDatabase que realiza a limpeza do banco de dados e após a execução, exibe um Toast com a mensagem de sucesso ou erro, dependendo do resultado da operação.
+Pré-condição | - O banco de dados ltagDatabase deve existir e estar acessível para limpeza <br> - O sistema não precisa de permissões adicionais para manipulação do banco de dados, pois é uma operação interna.
+Pós-condição | - O banco de dados é limpo e reinicializado, ficando pronto para ser preenchido com novos dados <br>
+- O usuário recebe uma mensagem de sucesso ou erro.
 Efeitos colaterais | - Nenhum.
 
 ```mermaid
