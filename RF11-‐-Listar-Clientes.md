@@ -19,7 +19,7 @@ sequenceDiagram
     participant DateTimePicker
     participant agendamentoService
     
-    User->>ListaClientes: Insere nomeCliente
+    User->>ListaClientes: nomeCliente
     ListaClientes->>agendamentoService: filtrarClientes(filtroSelecionado, intervalo.dataInicio, intervalo.dataFim, nomeCliente)
     agendamentoService-->>ListaClientes: clientesFiltrados
     ListaClientes->>User: Exibe lista de clientes
@@ -28,7 +28,7 @@ sequenceDiagram
     Filtros->>ListaClientes: setFiltroSelecionado(filtro)
     ListaClientes->>ListaClientes: carregarClientes()
 
-    User->>DateTimePicker: Seleciona dataInicio
+    User->>DateTimePicker: dataInicio
     DateTimePicker-->>ListaClientes: onChange(dataInicio)
     ListaClientes->>ListaClientes: handleDataChange(event, selectedDate, "dataInicio")
 
